@@ -554,7 +554,12 @@ async function rebuildThreatIndex(settings, contentBag = null) {
     if (!list.enabled) continue;
     const rawText = bag[list.id] || '';
     if (!rawText) continue;
-    const compiled = compileFilterText(rawText, 1, 0, 15, { mode: list.mode || 'block' });
+    const compiled = compileFilterText(rawText, 1, 0, 15, {
+      mode: list.mode || 'block',
+      maxThreatDomains: list.isSecurityFeed ? 350000 : 25000,
+      maxThreatUrls: list.isSecurityFeed ? 50000 : 15000,
+      maxThreatIps: list.isSecurityFeed ? 50000 : 15000,
+    });
     const idx = compiled.threatIndex;
 
     if (list.mode === 'whitelist') {
@@ -950,7 +955,8 @@ async function fetchAndStoreCustomList(list) {
     if (!validateRemoteFilterUrl(res.url || safeUrl)) {
       throw new Error('Redirect to disallowed URL blocked');
     }
-    const maxBytes = 2_000_000;
+    const isLargeFeed = Boolean(list.isSecurityFeed || list.group === 'adult' || list.group === 'security');
+    const maxBytes = isLargeFeed ? 8_000_000 : 4_000_000;
     let text = '';
     if (res.body && typeof res.body.getReader === 'function') {
       const reader = res.body.getReader();
@@ -967,9 +973,22 @@ async function fetchAndStoreCustomList(list) {
     } else {
       text = (await res.text()).slice(0, maxBytes);
     }
-    const compiled = compileFilterText(text, 1, 3000, Number(list.rulePriority) || 15, { mode: list.mode || 'block' });
+    const compactText = text.length > 1_000_000
+      ? text.split(/\r?\n/).filter((ln) => {
+          const t = ln.trim();
+          if (!t || t.startsWith('!') || t.startsWith('[')) return false;
+          if (t.startsWith('#') && !t.startsWith('##') && !t.startsWith('#@#')) return false;
+          return true;
+        }).join('\n')
+      : text;
+    const compiled = compileFilterText(compactText, 1, 3000, Number(list.rulePriority) || 15, {
+      mode: list.mode || 'block',
+      maxThreatDomains: isLargeFeed ? 350000 : 25000,
+      maxThreatUrls: isLargeFeed ? 50000 : 15000,
+      maxThreatIps: isLargeFeed ? 50000 : 15000,
+    });
     const bag = (await chrome.storage.local.get(CUSTOM_CONTENT_KEY))?.[CUSTOM_CONTENT_KEY] || {};
-    bag[list.id] = text.slice(0, 1_500_000);
+    bag[list.id] = compactText.slice(0, isLargeFeed ? 7_000_000 : 3_000_000);
     await chrome.storage.local.set({ [CUSTOM_CONTENT_KEY]: bag });
     return {
       ...list,

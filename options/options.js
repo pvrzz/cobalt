@@ -325,7 +325,7 @@ const BUILTIN_OVERLAP_MAP = {
   ext_urlhaus: ['sec_malware'],
   ext_phishing_army: ['sec_malware'],
   ext_openphish: ['sec_malware'],
-  ext_evildb_phishing: ['sec_malware'],
+  ext_phishing_filter: ['sec_malware'],
   ext_spam404: ['sec_scams', 'sec_malware'],
 };
 
@@ -1185,10 +1185,10 @@ function bindViewEvents() {
         const hasInstalledPreset = (settings.managedFeeds || []).some((m) => groupPresetIds.has(m.id));
         if (gid === 'adult' && chk.checked && !hasInstalledPreset) {
           chk.disabled = true;
-          toast('Downloading HaGeZi NSFW...');
+          toast('Downloading OISD NSFW...');
           const res = await chrome.runtime.sendMessage({
             type: 'COBALT_ADD_CUSTOM_URL',
-            presetId: 'ext_hagezi_nsfw',
+            presetId: 'ext_oisd_nsfw',
           });
           settings = await loadSettings();
           render();

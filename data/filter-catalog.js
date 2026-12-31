@@ -188,7 +188,6 @@ export const BUILTIN_FILTERS = [
       'shreddit-ad-post',
       'shreddit-comments-page-ad',
       'aside[aria-label*="Promoted" i]',
-      '[data-ad-preview="message"]',
       '.s-result-item[data-component-type="sp-sponsored-result"]',
       'div[data-cel-widget*="sp_detail"]',
       '.commercial-unit-desktop-top',

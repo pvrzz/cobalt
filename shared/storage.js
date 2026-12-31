@@ -184,19 +184,19 @@ export const POPULAR_EXTERNAL_LISTS = [
     format: 'Full URLs',
     name: 'OpenPhish Community Feed',
     description: 'Verified active phishing URLs (triggers warning page on exact link visits).',
-    url: 'https://openphish.com/feed.txt',
+    url: 'https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt',
   },
   {
-    id: 'ext_evildb_phishing',
+    id: 'ext_phishing_filter',
     group: 'security',
     category: 'Phishing, Scams & Fake Sites',
     warningCategory: 'Phishing',
     mode: 'block',
     isSecurityFeed: true,
     format: 'Plain domains',
-    name: 'Evil-DB Phishing Domains',
-    description: 'Curated database of phishing and credential-harvesting domains.',
-    url: 'https://raw.githubusercontent.com/B33BMO/evildb-blocklists/main/domains/phishing-domains.txt',
+    name: 'Phishing Domains Blocklist (malware-filter)',
+    description: 'Actively maintained phishing domain blocklist updated every 12 hours.',
+    url: 'https://malware-filter.gitlab.io/phishing-filter/phishing-filter-domains.txt',
   },
 
   {
@@ -207,9 +207,9 @@ export const POPULAR_EXTERNAL_LISTS = [
     mode: 'block',
     isSecurityFeed: true,
     format: 'Adblock ||domain^',
-    name: 'HaGeZi Threat Intelligence Feeds (Adblock)',
-    description: 'Malware, phishing, command-and-control (C2), and scam domains in Adblock syntax.',
-    url: 'https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/tif.txt',
+    name: 'HaGeZi Threat Intelligence Feeds (Mini, Adblock)',
+    description: 'Browser-sized Threat Intelligence Feed covering active malware, phishing, C2, and scams.',
+    url: 'https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/tif.mini.txt',
   },
   {
     id: 'ext_hagezi_tif_domains',
@@ -219,9 +219,9 @@ export const POPULAR_EXTERNAL_LISTS = [
     mode: 'block',
     isSecurityFeed: true,
     format: 'Plain domains',
-    name: 'HaGeZi Threat Intelligence Feeds (Domains)',
-    description: 'Plain-domain Threat Intelligence Feed (malware, phishing, C2, scams).',
-    url: 'https://raw.githubusercontent.com/hagezi/dns-blocklists/main/domains/tif.txt',
+    name: 'HaGeZi Threat Intelligence Feeds (Mini, Domains)',
+    description: 'Plain-domain Threat Intelligence Feed (browser-sized active malware, phishing, C2, scams).',
+    url: 'https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif.mini-onlydomains.txt',
   },
   {
     id: 'ext_urlhaus',
@@ -230,10 +230,10 @@ export const POPULAR_EXTERNAL_LISTS = [
     warningCategory: 'Malware',
     mode: 'block',
     isSecurityFeed: true,
-    format: 'Hosts (127.0.0.1)',
-    name: 'URLHaus (abuse.ch)',
-    description: 'Active malware distribution hosts maintained by abuse.ch.',
-    url: 'https://urlhaus.abuse.ch/downloads/hostfile/',
+    format: 'Plain domains',
+    name: 'URLHaus Online (malware-filter mirror)',
+    description: 'Free public mirror of active online URLHaus malware domains, updated every 12 hours.',
+    url: 'https://malware-filter.gitlab.io/urlhaus-filter/urlhaus-filter-domains-online.txt',
   },
   {
     id: 'ext_ubo_badware',
@@ -286,28 +286,28 @@ export const POPULAR_EXTERNAL_LISTS = [
     url: 'https://raw.githubusercontent.com/stamparm/ipsum/master/levels/3.txt',
   },
   {
-    id: 'ext_evildb_malware_ips',
+    id: 'ext_cinsscore_ips',
     group: 'security',
     category: 'Malicious IPs',
     warningCategory: 'Malware IP',
     mode: 'block',
     isSecurityFeed: true,
     format: 'Plain IPs',
-    name: 'Evil-DB Malware IPs',
-    description: 'Known malicious IP addresses distributing malware.',
-    url: 'https://raw.githubusercontent.com/B33BMO/evildb-blocklists/main/ips/malware-ips.txt',
+    name: 'CINS Army Malicious IPs',
+    description: 'Active malicious source IP addresses tracked by CINSscore Threat Intelligence.',
+    url: 'https://cinsscore.com/list/ci-badguys.txt',
   },
   {
-    id: 'ext_evildb_c2_ips',
+    id: 'ext_emergingthreats_ips',
     group: 'security',
     category: 'Malicious IPs',
     warningCategory: 'Botnet C2 IP',
     mode: 'block',
     isSecurityFeed: true,
     format: 'Plain IPs',
-    name: 'Evil-DB Botnet C2 IPs',
-    description: 'Known botnet command-and-control IP addresses.',
-    url: 'https://raw.githubusercontent.com/B33BMO/evildb-blocklists/main/ips/botnet-c2.txt',
+    name: 'Emerging Threats Compromised IPs',
+    description: 'Known compromised hosts and active C2 IP addresses from Emerging Threats.',
+    url: 'https://rules.emergingthreats.net/blockrules/compromised-ips.txt',
   },
 
   {
@@ -319,7 +319,7 @@ export const POPULAR_EXTERNAL_LISTS = [
     isSecurityFeed: true,
     format: 'Adblock ||domain^',
     name: 'HaGeZi NSFW',
-    description: 'Blocks adult, explicit, and pornographic domains using HaGeZi’s maintained list.',
+    description: 'Comprehensive adult, explicit, and pornographic domain blocklist by HaGeZi.',
     url: 'https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/nsfw.txt',
   },
   {
@@ -330,9 +330,9 @@ export const POPULAR_EXTERNAL_LISTS = [
     mode: 'block',
     isSecurityFeed: true,
     format: 'Wildcard / DNS',
-    name: 'OISD NSFW',
-    description: 'Low false-positive adult content blocklist maintained by OISD.',
-    url: 'https://raw.githubusercontent.com/sjhgvr/oisd/main/domainswild2_nsfw.txt',
+    name: 'OISD NSFW (Small)',
+    description: 'Fast, low false-positive list of major adult websites maintained by OISD (updated daily).',
+    url: 'https://raw.githubusercontent.com/sjhgvr/oisd/main/domainswild2_nsfw_small.txt',
   },
   {
     id: 'ext_stevenblack_porn',
@@ -445,13 +445,24 @@ export async function loadSettings() {
   const stored = data?.[STORAGE_KEY] || {};
   const storedCustom = Array.isArray(stored.customLists) ? stored.customLists : [];
   const storedManaged = Array.isArray(stored.managedFeeds) ? stored.managedFeeds : [];
-  const curatedIds = new Set(POPULAR_EXTERNAL_LISTS.map((p) => p.id));
+  const presetById = new Map(POPULAR_EXTERNAL_LISTS.map((p) => [p.id, p]));
+  const curatedIds = new Set(presetById.keys());
+  const legacyRemovedIds = new Set(['ext_evildb_phishing', 'ext_evildb_malware_ips', 'ext_evildb_c2_ips']);
 
-  const userCustomLists = storedCustom.filter((l) => l && !curatedIds.has(l.id));
-  const migratedManaged = [
+  const userCustomLists = storedCustom.filter((l) => l && !curatedIds.has(l.id) && !legacyRemovedIds.has(l.id));
+  const mergedManaged = [
     ...storedManaged,
     ...storedCustom.filter((l) => l && curatedIds.has(l.id) && !storedManaged.some((m) => m.id === l.id)),
   ];
+  const migratedManaged = mergedManaged
+    .filter((m) => m && !legacyRemovedIds.has(m.id))
+    .map((m) => {
+      const preset = presetById.get(m.id);
+      if (preset && !preset.isIpsum && m.url !== preset.url) {
+        return { ...m, url: preset.url, name: preset.name, description: preset.description, error: null };
+      }
+      return m;
+    });
   return {
     ...defaults,
     ...stored,

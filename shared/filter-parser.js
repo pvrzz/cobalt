@@ -28,6 +28,7 @@ const DEFAULT_SUB_TYPES = [
   'media',
   'font',
   'ping',
+  'websocket',
   'other',
 ];
 
@@ -35,6 +36,18 @@ const IPV4_RE = /^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?
 
 export function isValidIpv4(token) {
   return IPV4_RE.test(String(token || '').trim());
+}
+
+export function isRoutablePublicIpv4(token) {
+  const s = String(token || '').trim();
+  if (!IPV4_RE.test(s)) return false;
+  const [a, b, , d] = s.split('.').map(Number);
+  if (a === 0 || a === 10 || a === 127 || a >= 224) return false;
+  if (a === 169 && b === 254) return false;
+  if (a === 172 && b >= 16 && b <= 31) return false;
+  if (a === 192 && b === 168) return false;
+  if (d === 0 || d === 255) return false;
+  return true;
 }
 
 function cleanDomain(raw) {
@@ -71,7 +84,7 @@ export function detectLineFormat(rawLine, listMode = 'block') {
     return null;
   }
   const firstToken = line.split(/\s+/)[0];
-  if (isValidIpv4(firstToken)) return { type: 'ip', value: firstToken };
+  if (isValidIpv4(firstToken)) return isRoutablePublicIpv4(firstToken) ? { type: 'ip', value: firstToken } : null;
   if (/^https?:\/\//i.test(line) && !line.includes(' ')) return { type: 'url', value: line };
   if (/^(\*\.)?[a-z0-9.-]+\.[a-z]{2,}$/i.test(line)) {
     const d = cleanDomain(line);
@@ -155,6 +168,10 @@ export function parseFilterLine(rawLine, nextId, priorityBase = 10, listMode = '
     return null;
   }
 
+  const lineTokens = line.split(/\s+/);
+  if (isValidIpv4(lineTokens[0]) && !isRoutablePublicIpv4(lineTokens[0]) && (lineTokens.length === 1 || /^\d+$/.test(lineTokens[1]))) {
+    return null;
+  }
   const simple = detectLineFormat(line, listMode);
   if (simple) {
     if (simple.type === 'ip') {
@@ -229,14 +246,16 @@ export function parseFilterLine(rawLine, nextId, priorityBase = 10, listMode = '
   }
 
   let optionsRaw = '';
-  const isRegex = pattern.startsWith('/') && /\/(\$[a-zA-Z0-9,=~\-_.|]+)?$/.test(pattern);
+  const isRegex = pattern.startsWith('/') && /\/(\$[a-zA-Z0-9,=~\-_.|*:/()]+)?$/.test(pattern);
   if (!isRegex) {
     const dollarIdx = pattern.lastIndexOf('$');
     if (dollarIdx > 0) {
       const candidate = pattern.slice(dollarIdx + 1);
-      if (/^[a-zA-Z0-9,=~\-_.|]+$/.test(candidate)) {
+      if (/^[a-zA-Z0-9,=~\-_.|*]+$/.test(candidate)) {
         optionsRaw = candidate;
         pattern = pattern.slice(0, dollarIdx);
+      } else if (/^(?:[a-z0-9~-]+=[a-z0-9._\-|/*:()]+|(?:elemhide|ehide|generichide|ghide|genericblock|specifichide|shide|document|doc|popup|popunder|cname|strict1p|strict3p|badfilter|redirect|removeparam|csp|stealth|header|method|permissions|uritransform|replace|urlblock|jsinject|extension|content|all)(?:,|$))/i.test(candidate)) {
+        return null;
       }
     }
   } else {
@@ -254,6 +273,7 @@ export function parseFilterLine(rawLine, nextId, priorityBase = 10, listMode = '
   const excludedInitiatorDomains = [];
   let allowAllRequests = false;
   let important = false;
+  let hasPositiveDomainScope = false;
 
   if (optionsRaw) {
     for (const rawOpt of optionsRaw.split(',')) {
@@ -264,34 +284,56 @@ export function parseFilterLine(rawLine, nextId, priorityBase = 10, listMode = '
       else if (opt === 'important') important = true;
       else if (opt === 'match-case') condition.isUrlFilterCaseSensitive = true;
       else if (opt === 'document' && isAllow) allowAllRequests = true;
-      else if (opt.startsWith('domain=')) {
-        for (const item of rawOpt.slice(7).split('|')) {
-          if (item.startsWith('~')) {
-            const d = cleanDomain(item.slice(1));
+      else if (opt.startsWith('domain=') || opt.startsWith('from=')) {
+        const eqIdx = rawOpt.indexOf('=');
+        for (const item of rawOpt.slice(eqIdx + 1).split('|')) {
+          const tok = item.trim();
+          if (!tok) continue;
+          if (tok.startsWith('~')) {
+            const d = cleanDomain(tok.slice(1));
             if (d) excludedInitiatorDomains.push(d);
+            else if (isAllow) return null;
           } else {
-            const d = cleanDomain(item);
+            hasPositiveDomainScope = true;
+            const d = cleanDomain(tok);
             if (d) initiatorDomains.push(d);
+            else return null;
           }
         }
       } else if (opt.startsWith('~')) {
         const mapped = RESOURCE_TYPE_MAP[opt.slice(1)];
         if (mapped) excludedResourceTypes.add(mapped);
+        else return null;
       } else if (RESOURCE_TYPE_MAP[opt]) {
         resourceTypes.add(RESOURCE_TYPE_MAP[opt]);
-      } else if (/(badfilter|redirect|removeparam|csp|elemhide|generichide|doc|all)/.test(opt)) {
+      } else {
+
         return null;
       }
     }
   }
 
+  if (hasPositiveDomainScope && initiatorDomains.length === 0) return null;
+
   let threat = null;
+  const isUnscopedRule = !initiatorDomains.length && !excludedInitiatorDomains.length;
+  const isUnrestrictedAllow =
+    isAllow &&
+    !allowAllRequests &&
+    isUnscopedRule &&
+    !condition.domainType &&
+    resourceTypes.size === 0 &&
+    excludedResourceTypes.size === 0;
   const pureDomainMatch = pattern.match(/^\|\|([a-zA-Z0-9.-]+)\^?$/);
   if (pureDomainMatch) {
     const d = cleanDomain(pureDomainMatch[1]);
     if (!d) return null;
     condition.requestDomains = [d];
-    threat = { type: isAllow ? 'allowDomain' : 'domain', value: d };
+    if (isAllow) {
+      if (isUnrestrictedAllow) threat = { type: 'allowDomain', value: d };
+    } else if (isUnscopedRule) {
+      threat = { type: 'domain', value: d };
+    }
   } else {
     condition.urlFilter = pattern;
   }
@@ -325,6 +367,9 @@ export function parseFilterLine(rawLine, nextId, priorityBase = 10, listMode = '
 
 export function compileFilterText(text, startId = 1000, maxDnrRules = 2500, priorityBase = 10, options = {}) {
   const listMode = options.mode === 'whitelist' ? 'whitelist' : 'block';
+  const maxThreatDomains = Number(options.maxThreatDomains) || 25000;
+  const maxThreatUrls = Number(options.maxThreatUrls) || 15000;
+  const maxThreatIps = Number(options.maxThreatIps) || 15000;
   const lines = String(text || '').split(/\r?\n/);
   const dnrRules = [];
   const cosmeticRules = [];
@@ -340,9 +385,9 @@ export function compileFilterText(text, startId = 1000, maxDnrRules = 2500, prio
     if (!parsed) continue;
     if (parsed.kind === 'dnr') {
       if (parsed.threat) {
-        if (parsed.threat.type === 'domain' && threatDomains.length < 25000) threatDomains.push(parsed.threat.value);
-        else if (parsed.threat.type === 'url' && threatUrls.length < 15000) threatUrls.push(parsed.threat.value);
-        else if (parsed.threat.type === 'ip' && threatIps.length < 15000) threatIps.push(parsed.threat.value);
+        if (parsed.threat.type === 'domain' && threatDomains.length < maxThreatDomains) threatDomains.push(parsed.threat.value);
+        else if (parsed.threat.type === 'url' && threatUrls.length < maxThreatUrls) threatUrls.push(parsed.threat.value);
+        else if (parsed.threat.type === 'ip' && threatIps.length < maxThreatIps) threatIps.push(parsed.threat.value);
         else if (parsed.threat.type === 'allowDomain' && allowDomains.length < 10000) allowDomains.push(parsed.threat.value);
       }
       if (dnrRules.length < maxDnrRules) {
