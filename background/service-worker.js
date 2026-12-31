@@ -1666,15 +1666,18 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         const rawUrl = String(msg.url || '').trim();
         const preset = msg.presetId ? POPULAR_EXTERNAL_LISTS.find((p) => p.id === msg.presetId) : null;
         const settings = await loadSettings();
-        const candidateUrl = preset?.isIpsum ? getIpsumUrl(msg.ipsumLevel || settings.ipsumLevel || 3) : rawUrl;
+        const candidateUrl = preset?.isIpsum
+          ? getIpsumUrl(msg.ipsumLevel || settings.ipsumLevel || 3)
+          : (preset?.url || rawUrl);
         const url = validateRemoteFilterUrl(candidateUrl);
         if (!url) return sendResponse({ ok: false, error: 'Only valid public http(s) URLs are allowed' });
         const name = String(msg.name || preset?.name || '').trim().slice(0, 120) || new URL(url).hostname;
         const id = preset ? preset.id : `custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
         const targetKey = preset ? 'managedFeeds' : 'customLists';
         const targetArr = [...(settings[targetKey] || [])];
-        if (targetArr.some((l) => l.id === id)) {
-          return sendResponse({ ok: true, [targetKey]: targetArr, alreadyExists: true });
+        const existingEntry = targetArr.find((l) => l.id === id);
+        if (existingEntry) {
+          return sendResponse({ ok: true, entry: existingEntry, [targetKey]: targetArr, alreadyExists: true });
         }
         const entry = await fetchAndStoreCustomList({
           id,

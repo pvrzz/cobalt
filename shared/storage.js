@@ -127,7 +127,7 @@ export const POPULAR_EXTERNAL_LISTS = [
     format: 'Adblock ||domain^',
     name: 'HaGeZi Multi PRO',
     description: 'Comprehensive list blocking ads, trackers, telemetry, scams, and malware.',
-    url: 'https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.txt',
+    url: 'https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.txt',
   },
   {
     id: 'ext_hagezi_popup',
@@ -137,7 +137,7 @@ export const POPULAR_EXTERNAL_LISTS = [
     format: 'Adblock ||domain^',
     name: 'HaGeZi Pop-Up Ads',
     description: 'Targets aggressive pop-up and redirect ad networks.',
-    url: 'https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/popupads.txt',
+    url: 'https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/popupads.txt',
   },
   {
     id: 'ext_oisd_big',
@@ -160,7 +160,7 @@ export const POPULAR_EXTERNAL_LISTS = [
     format: 'Adblock ||domain^',
     name: 'HaGeZi Fake / Scam Sites',
     description: 'Blocks fake shops, subscription traps, and online rip-off websites.',
-    url: 'https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/fake.txt',
+    url: 'https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/fake.txt',
   },
   {
     id: 'ext_phishing_army',
@@ -209,7 +209,7 @@ export const POPULAR_EXTERNAL_LISTS = [
     format: 'Adblock ||domain^',
     name: 'HaGeZi Threat Intelligence Feeds (Mini, Adblock)',
     description: 'Browser-sized Threat Intelligence Feed covering active malware, phishing, C2, and scams.',
-    url: 'https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/tif.mini.txt',
+    url: 'https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/tif.mini.txt',
   },
   {
     id: 'ext_hagezi_tif_domains',
@@ -221,7 +221,7 @@ export const POPULAR_EXTERNAL_LISTS = [
     format: 'Plain domains',
     name: 'HaGeZi Threat Intelligence Feeds (Mini, Domains)',
     description: 'Plain-domain Threat Intelligence Feed (browser-sized active malware, phishing, C2, scams).',
-    url: 'https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif.mini-onlydomains.txt',
+    url: 'https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/tif.mini-onlydomains.txt',
   },
   {
     id: 'ext_urlhaus',
@@ -320,7 +320,7 @@ export const POPULAR_EXTERNAL_LISTS = [
     format: 'Adblock ||domain^',
     name: 'HaGeZi NSFW',
     description: 'Comprehensive adult, explicit, and pornographic domain blocklist by HaGeZi.',
-    url: 'https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/nsfw.txt',
+    url: 'https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/nsfw.txt',
   },
   {
     id: 'ext_oisd_nsfw',
