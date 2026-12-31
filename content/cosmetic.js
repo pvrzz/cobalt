@@ -350,7 +350,15 @@
     for (const a of anchors) {
       if (checkedLinks.has(a)) continue;
       const raw = a.getAttribute('href') || '';
-      if (!raw || raw.startsWith('#') || raw.startsWith('javascript:') || raw.startsWith('mailto:')) {
+      const rawNormalized = raw.trim().toLowerCase();
+      if (
+        !raw ||
+        raw.startsWith('#') ||
+        rawNormalized.startsWith('javascript:') ||
+        rawNormalized.startsWith('data:') ||
+        rawNormalized.startsWith('vbscript:') ||
+        rawNormalized.startsWith('mailto:')
+      ) {
         checkedLinks.add(a);
         continue;
       }
