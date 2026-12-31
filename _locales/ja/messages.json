@@ -1,0 +1,248 @@
+{
+  "extName": {
+    "message": "Cobalt"
+  },
+  "extDescription": {
+    "message": "高速で強力な Manifest V3 広告ブロッカー、トラッカー対策、迷惑要素クリーナー、警告ページ機能。"
+  },
+  "cmdToggleSite": {
+    "message": "このサイトで Cobalt を一時停止または再開"
+  },
+  "cmdPickElement": {
+    "message": "このページの要素をブロック"
+  },
+  "cmdClearAnnoyances": {
+    "message": "ポップアップや Cookie 通知を消去"
+  },
+  "navFilters": {
+    "message": "フィルター"
+  },
+  "navGeneral": {
+    "message": "一般"
+  },
+  "navAllowlist": {
+    "message": "許可リスト"
+  },
+  "navUserRules": {
+    "message": "ユーザールール"
+  },
+  "navAppearance": {
+    "message": "外観"
+  },
+  "navDiagnostics": {
+    "message": "診断"
+  },
+  "navLogger": {
+    "message": "リクエストログ"
+  },
+  "filtersTitle": {
+    "message": "フィルター"
+  },
+  "checkForUpdates": {
+    "message": "アップデートを確認"
+  },
+  "checkingUpdates": {
+    "message": "確認中..."
+  },
+  "updatesUpToDate": {
+    "message": "すべてのフィルターは最新です"
+  },
+  "lastChecked": {
+    "message": "最終確認"
+  },
+  "neverChecked": {
+    "message": "未確認"
+  },
+  "searchPlaceholder": {
+    "message": "検索"
+  },
+  "filterAll": {
+    "message": "すべてのフィルター"
+  },
+  "filterEnabled": {
+    "message": "有効"
+  },
+  "filterDisabled": {
+    "message": "無効"
+  },
+  "enabledOf": {
+    "message": "有効: $1 / $2"
+  },
+  "noMatchingFilters": {
+    "message": "一致するフィルターが見つかりません"
+  },
+  "backToFilters": {
+    "message": "フィルターに戻る"
+  },
+  "addFromUrl": {
+    "message": "URL からフィルターを追加"
+  },
+  "addFromFile": {
+    "message": "ファイルからインポート"
+  },
+  "addCustomFilter": {
+    "message": "カスタムフィルターを追加"
+  },
+  "recommendedLists": {
+    "message": "クイック購読（人気リスト）"
+  },
+  "groupAdBlocking": {
+    "message": "広告ブロック"
+  },
+  "groupAdBlockingDesc": {
+    "message": "広告をブロックします"
+  },
+  "groupPrivacy": {
+    "message": "プライバシー"
+  },
+  "groupPrivacyDesc": {
+    "message": "トラッカーをブロックします"
+  },
+  "groupSocial": {
+    "message": "SNS ウィジェット"
+  },
+  "groupSocialDesc": {
+    "message": "いいねやシェアボタンなどをブロックします"
+  },
+  "groupAnnoyances": {
+    "message": "迷惑要素"
+  },
+  "groupAnnoyancesDesc": {
+    "message": "Cookie 通知やポップアップなどをブロックします"
+  },
+  "groupSecurity": {
+    "message": "セキュリティ"
+  },
+  "groupSecurityDesc": {
+    "message": "フィッシングや悪質なサイトをブロックします"
+  },
+  "groupAdult": {
+    "message": "アダルトコンテンツ"
+  },
+  "groupAdultDesc": {
+    "message": "成人向け・NSFW サイトをブロックします"
+  },
+  "groupOther": {
+    "message": "その他"
+  },
+  "groupOtherDesc": {
+    "message": "他のカテゴリに分類されないフィルター"
+  },
+  "groupLanguage": {
+    "message": "言語別"
+  },
+  "groupLanguageDesc": {
+    "message": "特定の言語のサイトの広告をブロックします"
+  },
+  "groupCustom": {
+    "message": "カスタム"
+  },
+  "groupCustomDesc": {
+    "message": "ファイルや URL からフィルターを追加できます"
+  },
+  "popupProtected": {
+    "message": "保護中"
+  },
+  "popupPausedSite": {
+    "message": "このサイトでは一時停止中"
+  },
+  "popupPausedGlobal": {
+    "message": "保護は一時停止中"
+  },
+  "popupInternalPage": {
+    "message": "ブラウザ内部ページ"
+  },
+  "popupBlockedThisPage": {
+    "message": "このページでブロック"
+  },
+  "popupBlockedTotal": {
+    "message": "合計ブロック"
+  },
+  "popupBlockElement": {
+    "message": "要素をブロック"
+  },
+  "popupClearAnnoyances": {
+    "message": "迷惑要素を消去"
+  },
+  "popupOpenLogger": {
+    "message": "ログ"
+  },
+  "popupOpenSettings": {
+    "message": "設定"
+  },
+  "popupOpenSidePanel": {
+    "message": "サイドパネル"
+  },
+  "popupFilteringMode": {
+    "message": "フィルタリングモード"
+  },
+  "modeNone": {
+    "message": "オフ"
+  },
+  "modeBasic": {
+    "message": "基本"
+  },
+  "modeOptimal": {
+    "message": "最適"
+  },
+  "modeComplete": {
+    "message": "完全"
+  },
+  "appearanceTitle": {
+    "message": "外観"
+  },
+  "themeMode": {
+    "message": "カラーモード"
+  },
+  "themeSystem": {
+    "message": "ブラウザ / システムに合わせる"
+  },
+  "themeLight": {
+    "message": "ライト"
+  },
+  "themeDark": {
+    "message": "ダーク"
+  },
+  "accentColor": {
+    "message": "アクセントカラー"
+  },
+  "fontSetting": {
+    "message": "フォント"
+  },
+  "languageSetting": {
+    "message": "言語"
+  },
+  "languageAuto": {
+    "message": "ブラウザの言語に合わせる"
+  },
+  "generalTitle": {
+    "message": "一般"
+  },
+  "allowlistTitle": {
+    "message": "許可リスト"
+  },
+  "userRulesTitle": {
+    "message": "ユーザールール"
+  },
+  "diagnosticsTitle": {
+    "message": "診断"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "delete": {
+    "message": "削除"
+  },
+  "exportSettings": {
+    "message": "設定をエクスポート"
+  },
+  "importSettings": {
+    "message": "設定をインポート"
+  },
+  "resetDefaults": {
+    "message": "初期設定に戻す"
+  }
+}

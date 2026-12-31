@@ -1,0 +1,248 @@
+{
+  "extName": {
+    "message": "Cobalt"
+  },
+  "extDescription": {
+    "message": "快速强大的 Manifest V3 广告拦截、追踪器防护、干扰清除与安全警告扩展。"
+  },
+  "cmdToggleSite": {
+    "message": "在此网站暂停或恢复 Cobalt"
+  },
+  "cmdPickElement": {
+    "message": "拦截此页面上的元素"
+  },
+  "cmdClearAnnoyances": {
+    "message": "清除弹窗和 Cookie 提示"
+  },
+  "navFilters": {
+    "message": "过滤器"
+  },
+  "navGeneral": {
+    "message": "常规"
+  },
+  "navAllowlist": {
+    "message": "白名单"
+  },
+  "navUserRules": {
+    "message": "用户规则"
+  },
+  "navAppearance": {
+    "message": "外观"
+  },
+  "navDiagnostics": {
+    "message": "诊断"
+  },
+  "navLogger": {
+    "message": "请求日志"
+  },
+  "filtersTitle": {
+    "message": "过滤器"
+  },
+  "checkForUpdates": {
+    "message": "检查更新"
+  },
+  "checkingUpdates": {
+    "message": "正在检查更新..."
+  },
+  "updatesUpToDate": {
+    "message": "所有过滤列表均为最新"
+  },
+  "lastChecked": {
+    "message": "上次检查"
+  },
+  "neverChecked": {
+    "message": "从未"
+  },
+  "searchPlaceholder": {
+    "message": "搜索"
+  },
+  "filterAll": {
+    "message": "所有过滤器"
+  },
+  "filterEnabled": {
+    "message": "已启用"
+  },
+  "filterDisabled": {
+    "message": "已禁用"
+  },
+  "enabledOf": {
+    "message": "已启用：$1 / $2"
+  },
+  "noMatchingFilters": {
+    "message": "未找到匹配的过滤器"
+  },
+  "backToFilters": {
+    "message": "返回过滤器"
+  },
+  "addFromUrl": {
+    "message": "通过 URL 添加过滤器"
+  },
+  "addFromFile": {
+    "message": "从文件导入"
+  },
+  "addCustomFilter": {
+    "message": "添加自定义过滤器"
+  },
+  "recommendedLists": {
+    "message": "快速订阅（热门列表）"
+  },
+  "groupAdBlocking": {
+    "message": "广告拦截"
+  },
+  "groupAdBlockingDesc": {
+    "message": "拦截广告"
+  },
+  "groupPrivacy": {
+    "message": "隐私保护"
+  },
+  "groupPrivacyDesc": {
+    "message": "拦截追踪器"
+  },
+  "groupSocial": {
+    "message": "社交小组件"
+  },
+  "groupSocialDesc": {
+    "message": "拦截点赞、分享等社交媒体元素"
+  },
+  "groupAnnoyances": {
+    "message": "烦人元素"
+  },
+  "groupAnnoyancesDesc": {
+    "message": "拦截 Cookie 提示和页面弹窗等干扰元素"
+  },
+  "groupSecurity": {
+    "message": "安全防护"
+  },
+  "groupSecurityDesc": {
+    "message": "拦截钓鱼和恶意网站请求"
+  },
+  "groupAdult": {
+    "message": "成人内容"
+  },
+  "groupAdultDesc": {
+    "message": "拦截成人、NSFW 和色情网站"
+  },
+  "groupOther": {
+    "message": "其他"
+  },
+  "groupOtherDesc": {
+    "message": "不属于其他分类的各类过滤器"
+  },
+  "groupLanguage": {
+    "message": "特定语言"
+  },
+  "groupLanguageDesc": {
+    "message": "拦截特定语言网站上的广告"
+  },
+  "groupCustom": {
+    "message": "自定义"
+  },
+  "groupCustomDesc": {
+    "message": "允许您从文件或 URL 添加过滤器"
+  },
+  "popupProtected": {
+    "message": "防护已开启"
+  },
+  "popupPausedSite": {
+    "message": "已在此站暂停"
+  },
+  "popupPausedGlobal": {
+    "message": "防护已暂停"
+  },
+  "popupInternalPage": {
+    "message": "浏览器内部页面"
+  },
+  "popupBlockedThisPage": {
+    "message": "本页已拦截"
+  },
+  "popupBlockedTotal": {
+    "message": "累计拦截"
+  },
+  "popupBlockElement": {
+    "message": "拦截元素"
+  },
+  "popupClearAnnoyances": {
+    "message": "清除干扰"
+  },
+  "popupOpenLogger": {
+    "message": "请求日志"
+  },
+  "popupOpenSettings": {
+    "message": "设置"
+  },
+  "popupOpenSidePanel": {
+    "message": "侧边栏"
+  },
+  "popupFilteringMode": {
+    "message": "过滤模式"
+  },
+  "modeNone": {
+    "message": "关闭"
+  },
+  "modeBasic": {
+    "message": "基础"
+  },
+  "modeOptimal": {
+    "message": "最佳"
+  },
+  "modeComplete": {
+    "message": "完全"
+  },
+  "appearanceTitle": {
+    "message": "外观"
+  },
+  "themeMode": {
+    "message": "颜色模式"
+  },
+  "themeSystem": {
+    "message": "跟随浏览器 / 系统"
+  },
+  "themeLight": {
+    "message": "浅色"
+  },
+  "themeDark": {
+    "message": "深色"
+  },
+  "accentColor": {
+    "message": "主题强调色"
+  },
+  "fontSetting": {
+    "message": "字体"
+  },
+  "languageSetting": {
+    "message": "语言"
+  },
+  "languageAuto": {
+    "message": "跟随浏览器语言"
+  },
+  "generalTitle": {
+    "message": "常规"
+  },
+  "allowlistTitle": {
+    "message": "白名单"
+  },
+  "userRulesTitle": {
+    "message": "用户规则"
+  },
+  "diagnosticsTitle": {
+    "message": "诊断"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "delete": {
+    "message": "删除"
+  },
+  "exportSettings": {
+    "message": "导出设置"
+  },
+  "importSettings": {
+    "message": "导入设置"
+  },
+  "resetDefaults": {
+    "message": "恢复默认"
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "extName": {
+    "message": "Cobalt"
+  },
+  "extDescription": {
+    "message": "Rápido bloqueador de anuncios, rastreadores y molestias Manifest V3 con advertencias de seguridad."
+  },
+  "cmdToggleSite": {
+    "message": "Pausar o reanudar Cobalt en este sitio"
+  },
+  "cmdPickElement": {
+    "message": "Bloquear un elemento en esta página"
+  },
+  "cmdClearAnnoyances": {
+    "message": "Limpiar ventanas emergentes y avisos de cookies"
+  },
+  "navFilters": {
+    "message": "Filtros"
+  },
+  "navGeneral": {
+    "message": "General"
+  },
+  "navAllowlist": {
+    "message": "Lista blanca"
+  },
+  "navUserRules": {
+    "message": "Reglas de usuario"
+  },
+  "navAppearance": {
+    "message": "Apariencia"
+  },
+  "navDiagnostics": {
+    "message": "Diagnóstico"
+  },
+  "navLogger": {
+    "message": "Registro de solicitudes"
+  },
+  "filtersTitle": {
+    "message": "Filtros"
+  },
+  "checkForUpdates": {
+    "message": "Buscar actualizaciones"
+  },
+  "checkingUpdates": {
+    "message": "Buscando actualizaciones..."
+  },
+  "updatesUpToDate": {
+    "message": "Todas las listas están actualizadas"
+  },
+  "lastChecked": {
+    "message": "Última comprobación"
+  },
+  "neverChecked": {
+    "message": "Nunca"
+  },
+  "searchPlaceholder": {
+    "message": "Buscar"
+  },
+  "filterAll": {
+    "message": "Todos los filtros"
+  },
+  "filterEnabled": {
+    "message": "Activados"
+  },
+  "filterDisabled": {
+    "message": "Desactivados"
+  },
+  "enabledOf": {
+    "message": "Activados: $1 de $2"
+  },
+  "noMatchingFilters": {
+    "message": "No se encontraron filtros"
+  },
+  "backToFilters": {
+    "message": "Volver a Filtros"
+  },
+  "addFromUrl": {
+    "message": "Añadir filtro desde URL"
+  },
+  "addFromFile": {
+    "message": "Importar desde archivo"
+  },
+  "addCustomFilter": {
+    "message": "Añadir filtro personalizado"
+  },
+  "recommendedLists": {
+    "message": "Suscripción rápida (listas populares)"
+  },
+  "groupAdBlocking": {
+    "message": "Bloqueo de anuncios"
+  },
+  "groupAdBlockingDesc": {
+    "message": "Bloquea anuncios"
+  },
+  "groupPrivacy": {
+    "message": "Privacidad"
+  },
+  "groupPrivacyDesc": {
+    "message": "Bloquea rastreadores"
+  },
+  "groupSocial": {
+    "message": "Widgets sociales"
+  },
+  "groupSocialDesc": {
+    "message": "Bloquea botones sociales como Me gusta y Compartir"
+  },
+  "groupAnnoyances": {
+    "message": "Molestias"
+  },
+  "groupAnnoyancesDesc": {
+    "message": "Bloquea elementos molestos como avisos de cookies y ventanas emergentes"
+  },
+  "groupSecurity": {
+    "message": "Seguridad"
+  },
+  "groupSecurityDesc": {
+    "message": "Bloquea sitios web maliciosos y de phishing"
+  },
+  "groupAdult": {
+    "message": "Contenido para adultos"
+  },
+  "groupAdultDesc": {
+    "message": "Bloquea sitios web explícitos y para adultos"
+  },
+  "groupOther": {
+    "message": "Otros"
+  },
+  "groupOtherDesc": {
+    "message": "Filtros varios que no encajan en otras categorías"
+  },
+  "groupLanguage": {
+    "message": "Específicos de idioma"
+  },
+  "groupLanguageDesc": {
+    "message": "Bloquea anuncios en sitios web de idiomas específicos"
+  },
+  "groupCustom": {
+    "message": "Personalizados"
+  },
+  "groupCustomDesc": {
+    "message": "Permite añadir filtros desde un archivo o URL"
+  },
+  "popupProtected": {
+    "message": "Protección activa"
+  },
+  "popupPausedSite": {
+    "message": "Pausado en este sitio"
+  },
+  "popupPausedGlobal": {
+    "message": "Protección pausada"
+  },
+  "popupInternalPage": {
+    "message": "Página interna del navegador"
+  },
+  "popupBlockedThisPage": {
+    "message": "Bloqueado aquí"
+  },
+  "popupBlockedTotal": {
+    "message": "Total bloqueado"
+  },
+  "popupBlockElement": {
+    "message": "Bloquear elemento"
+  },
+  "popupClearAnnoyances": {
+    "message": "Limpiar molestias"
+  },
+  "popupOpenLogger": {
+    "message": "Registro"
+  },
+  "popupOpenSettings": {
+    "message": "Ajustes"
+  },
+  "popupOpenSidePanel": {
+    "message": "Panel lateral"
+  },
+  "popupFilteringMode": {
+    "message": "Modo de filtrado"
+  },
+  "modeNone": {
+    "message": "Off"
+  },
+  "modeBasic": {
+    "message": "Básico"
+  },
+  "modeOptimal": {
+    "message": "Óptimo"
+  },
+  "modeComplete": {
+    "message": "Completo"
+  },
+  "appearanceTitle": {
+    "message": "Apariencia"
+  },
+  "themeMode": {
+    "message": "Modo de color"
+  },
+  "themeSystem": {
+    "message": "Igualar navegador / sistema"
+  },
+  "themeLight": {
+    "message": "Claro"
+  },
+  "themeDark": {
+    "message": "Oscuro"
+  },
+  "accentColor": {
+    "message": "Color de acento"
+  },
+  "fontSetting": {
+    "message": "Fuente"
+  },
+  "languageSetting": {
+    "message": "Idioma"
+  },
+  "languageAuto": {
+    "message": "Igualar idioma del navegador"
+  },
+  "generalTitle": {
+    "message": "General"
+  },
+  "allowlistTitle": {
+    "message": "Lista blanca"
+  },
+  "userRulesTitle": {
+    "message": "Reglas de usuario"
+  },
+  "diagnosticsTitle": {
+    "message": "Diagnóstico"
+  },
+  "save": {
+    "message": "Guardar"
+  },
+  "cancel": {
+    "message": "Cancelar"
+  },
+  "delete": {
+    "message": "Eliminar"
+  },
+  "exportSettings": {
+    "message": "Exportar ajustes"
+  },
+  "importSettings": {
+    "message": "Importar ajustes"
+  },
+  "resetDefaults": {
+    "message": "Restablecer"
+  }
+}

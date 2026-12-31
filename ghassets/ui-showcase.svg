@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" fill="none" font-family="Segoe UI, system-ui, -apple-system, Roboto, sans-serif">
+  <rect width="1280" height="560" rx="20" fill="#181C23"/>
+  <rect x="0.75" y="0.75" width="1278.5" height="558.5" rx="19.25" stroke="#BED0E8" stroke-opacity="0.12" stroke-width="1.5"/>
+
+  <g transform="translate(36 42)">
+    <rect width="630" height="476" rx="14" fill="#20242C" stroke="#BED0E8" stroke-opacity="0.14"/>
+    <rect width="630" height="44" rx="14" fill="#262B35"/>
+    <rect y="30" width="630" height="14" fill="#262B35"/>
+    <rect x="20" y="13" width="18" height="18" rx="4" fill="#5B94F2"/>
+    <text x="46" y="27" fill="#EDF2FB" font-size="13.5" font-weight="600">Cobalt</text>
+    <rect x="195" y="9" width="260" height="26" rx="13" fill="#1B1F27"/>
+    <text x="220" y="26" fill="#7E899D" font-size="11.5">Search settings</text>
+    <rect x="572" y="12" width="42" height="20" rx="10" fill="#313845"/>
+    <text x="593" y="25.5" text-anchor="middle" fill="#A8B3C6" font-size="10">v1.0.0</text>
+
+    <rect y="44" width="168" height="432" fill="#1C2027"/>
+    <rect x="0" y="64" width="154" height="30" rx="15" fill="#2B4570"/>
+    <text x="22" y="83" fill="#D3E3FD" font-size="11.5" font-weight="600">Filters</text>
+    <text x="22" y="117" fill="#A8B3C6" font-size="11.5">General</text>
+    <text x="22" y="149" fill="#A8B3C6" font-size="11.5">Tracking protection</text>
+    <text x="22" y="181" fill="#A8B3C6" font-size="11.5">Allowlist</text>
+    <text x="22" y="213" fill="#A8B3C6" font-size="11.5">User rules</text>
+    <text x="22" y="245" fill="#A8B3C6" font-size="11.5">Customization</text>
+    <text x="22" y="277" fill="#A8B3C6" font-size="11.5">Rule limits</text>
+    <text x="22" y="454" fill="#7E899D" font-size="10.5">Made with ♥ by pvrz</text>
+
+    <text x="198" y="82" fill="#EDF2FB" font-size="17" font-weight="600">Filters</text>
+    <text x="198" y="99" fill="#A8B3C6" font-size="11">34 built-in rulesets + uBlock Origin Priority Pack</text>
+    <rect x="198" y="118" width="402" height="328" rx="12" fill="#2A303B" stroke="#BED0E8" stroke-opacity="0.11"/>
+    <g>
+
+        <text x="218" y="136" fill="#EDF2FB" font-size="11.5" font-weight="500">Ad blocking</text>
+        <text x="218" y="150" fill="#8F9CB2" font-size="9.5">Blocks ads · Enabled: 3 of 4</text>
+        <rect x="556" y="130" width="32" height="17" rx="8.5" fill="#A8C7FA"/>
+        <circle cx="576" cy="138.5" r="5.5" fill="#062E6F"/>
+      </g><g>
+        <line x1="198" y1="159" x2="600" y2="159" stroke="#BED0E8" stroke-opacity="0.09"/>
+        <text x="218" y="177" fill="#EDF2FB" font-size="11.5" font-weight="500">Privacy</text>
+        <text x="218" y="191" fill="#8F9CB2" font-size="9.5">Blocks trackers · Enabled: 2 of 4</text>
+        <rect x="556" y="171" width="32" height="17" rx="8.5" fill="#A8C7FA"/>
+        <circle cx="576" cy="179.5" r="5.5" fill="#062E6F"/>
+      </g><g>
+        <line x1="198" y1="200" x2="600" y2="200" stroke="#BED0E8" stroke-opacity="0.09"/>
+        <text x="218" y="218" fill="#EDF2FB" font-size="11.5" font-weight="500">Social widgets</text>
+        <text x="218" y="232" fill="#8F9CB2" font-size="9.5">Like and Share buttons</text>
+        <rect x="556" y="212" width="32" height="17" rx="8.5" fill="#3A4250"/>
+        <circle cx="562" cy="220.5" r="5.5" fill="#E2E8F4"/>
+      </g><g>
+        <line x1="198" y1="241" x2="600" y2="241" stroke="#BED0E8" stroke-opacity="0.09"/>
+        <text x="218" y="259" fill="#EDF2FB" font-size="11.5" font-weight="500">Annoyances</text>
+        <text x="218" y="273" fill="#8F9CB2" font-size="9.5">Cookie notices and popups</text>
+        <rect x="556" y="253" width="32" height="17" rx="8.5" fill="#A8C7FA"/>
+        <circle cx="576" cy="261.5" r="5.5" fill="#062E6F"/>
+      </g><g>
+        <line x1="198" y1="282" x2="600" y2="282" stroke="#BED0E8" stroke-opacity="0.09"/>
+        <text x="218" y="300" fill="#EDF2FB" font-size="11.5" font-weight="500">Security</text>
+        <text x="218" y="314" fill="#8F9CB2" font-size="9.5">Phishing, scams and malware</text>
+        <rect x="556" y="294" width="32" height="17" rx="8.5" fill="#A8C7FA"/>
+        <circle cx="576" cy="302.5" r="5.5" fill="#062E6F"/>
+      </g><g>
+        <line x1="198" y1="323" x2="600" y2="323" stroke="#BED0E8" stroke-opacity="0.09"/>
+        <text x="218" y="341" fill="#EDF2FB" font-size="11.5" font-weight="500">Other</text>
+        <text x="218" y="355" fill="#8F9CB2" font-size="9.5">Compatibility &amp; noise filters</text>
+        <rect x="556" y="335" width="32" height="17" rx="8.5" fill="#A8C7FA"/>
+        <circle cx="576" cy="343.5" r="5.5" fill="#062E6F"/>
+      </g><g>
+        <line x1="198" y1="364" x2="600" y2="364" stroke="#BED0E8" stroke-opacity="0.09"/>
+        <text x="218" y="382" fill="#EDF2FB" font-size="11.5" font-weight="500">Language-specific</text>
+        <text x="218" y="396" fill="#8F9CB2" font-size="9.5">Regional ad-blocking lists</text>
+        <rect x="556" y="376" width="32" height="17" rx="8.5" fill="#3A4250"/>
+        <circle cx="562" cy="384.5" r="5.5" fill="#E2E8F4"/>
+      </g><g>
+        <line x1="198" y1="405" x2="600" y2="405" stroke="#BED0E8" stroke-opacity="0.09"/>
+        <text x="218" y="423" fill="#EDF2FB" font-size="11.5" font-weight="500">Custom</text>
+        <text x="218" y="437" fill="#8F9CB2" font-size="9.5">URLs, files &amp; uBO priority pack</text>
+        <rect x="556" y="417" width="32" height="17" rx="8.5" fill="#A8C7FA"/>
+        <circle cx="576" cy="425.5" r="5.5" fill="#062E6F"/>
+      </g>
+  </g>
+
+  <g transform="translate(698 76)">
+    <rect width="234" height="408" rx="16" fill="#20242C" stroke="#BED0E8" stroke-opacity="0.16"/>
+    <rect x="18" y="16" width="16" height="16" rx="4" fill="#5B94F2"/>
+    <text x="41" y="29" fill="#EDF2FB" font-size="13" font-weight="600">Cobalt</text>
+    <rect x="16" y="48" width="202" height="168" rx="12" fill="#2A303B" stroke="#BED0E8" stroke-opacity="0.10"/>
+    <text x="117" y="76" text-anchor="middle" fill="#A8B3C6" font-size="11">example.com</text>
+    <text x="117" y="106" text-anchor="middle" fill="#EDF2FB" font-size="22" font-weight="700">Blocked: 18</text>
+    <text x="117" y="126" text-anchor="middle" fill="#8F9CB2" font-size="11">Total blocked: 1,482</text>
+    <rect x="83" y="144" width="68" height="36" rx="18" fill="#A8C7FA"/>
+    <circle cx="133" cy="162" r="15" fill="#FFFFFF"/>
+    <path d="M127 162l4 4 8-8" stroke="#062E6F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="117" y="202" text-anchor="middle" fill="#A8B3C6" font-size="10.5">Protection active</text>
+    <rect x="16" y="232" width="202" height="28" rx="14" fill="#2A303B"/>
+    <rect x="18" y="234" width="99" height="24" rx="12" fill="#3A4250"/>
+    <text x="67" y="250" text-anchor="middle" fill="#EDF2FB" font-size="10.5" font-weight="500">Actions</text>
+    <text x="167" y="250" text-anchor="middle" fill="#A8B3C6" font-size="10.5">Statistics</text>
+    <rect x="16" y="274" width="202" height="114" rx="12" fill="#2A303B" stroke="#BED0E8" stroke-opacity="0.10"/>
+    <text x="32" y="299" fill="#EDF2FB" font-size="11">Block ads manually</text>
+    <text x="32" y="328" fill="#EDF2FB" font-size="11">Clear annoyances</text>
+    <text x="32" y="357" fill="#EDF2FB" font-size="11">Open filtering log</text>
+    <text x="32" y="381" fill="#A8C7FA" font-size="10.5">Check website security</text>
+  </g>
+
+  <g transform="translate(964 110)">
+    <rect width="280" height="340" rx="14" fill="url(#wgrad)" stroke="#F6B5AE" stroke-opacity="0.28"/>
+    <defs>
+      <linearGradient id="wgrad" x1="0" y1="0" x2="0" y2="340" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#5E1F1C"/>
+        <stop offset="100%" stop-color="#3D1817"/>
+      </linearGradient>
+    </defs>
+    <text x="20" y="30" fill="#FFE0DC" font-size="10.5" opacity="0.8">Cobalt</text>
+    <text x="20" y="64" fill="#F6B5AE" font-size="9.5" font-weight="600" letter-spacing="0.6">PHISHING</text>
+    <text x="20" y="90" fill="#FFFFFF" font-size="19" font-weight="600">Deceptive site ahead</text>
+    <text x="20" y="112" fill="#FBE8E6" font-size="10.5" opacity="0.82">Attackers may try to steal passwords</text>
+    <text x="20" y="126" fill="#FBE8E6" font-size="10.5" opacity="0.82">or payment details on this page.</text>
+    <rect x="20" y="142" width="240" height="28" rx="8" fill="#1C0C0C" fill-opacity="0.4"/>
+    <text x="30" y="160" fill="#FFFFFF" font-size="9.5" font-family="ui-monospace, Consolas, monospace">login-verify.example/auth</text>
+    <rect x="20" y="182" width="96" height="28" rx="14" fill="#FFFFFF"/>
+    <text x="68" y="200" text-anchor="middle" fill="#6B1D19" font-size="10.5" font-weight="600">Back to safety</text>
+    <rect x="124" y="182" width="80" height="28" rx="14" stroke="#FFE0DC" stroke-opacity="0.3"/>
+    <text x="164" y="200" text-anchor="middle" fill="#FBE8E6" font-size="10">Hide details</text>
+    <rect x="20" y="224" width="240" height="96" rx="10" fill="#1C0C0C" fill-opacity="0.38" stroke="#FFE0DC" stroke-opacity="0.16"/>
+    <text x="32" y="246" fill="#FFFFFF" font-size="10.5" font-weight="500">Phishing Army Extended</text>
+    <text x="248" y="246" text-anchor="end" fill="#F6B5AE" font-size="9.5">Phishing</text>
+    <line x1="20" y1="258" x2="260" y2="258" stroke="#FFE0DC" stroke-opacity="0.10"/>
+    <text x="32" y="278" fill="#FFFFFF" font-size="10.5" font-weight="500">OpenPhish Feed</text>
+    <text x="248" y="278" text-anchor="end" fill="#F6B5AE" font-size="9.5">Phishing</text>
+    <line x1="20" y1="290" x2="260" y2="290" stroke="#FFE0DC" stroke-opacity="0.10"/>
+    <text x="32" y="309" fill="#FBE8E6" font-size="9.5" opacity="0.72">☐ I understand the risks and proceed</text>
+  </g>
+</svg>

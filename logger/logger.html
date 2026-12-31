@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cobalt Request Logger</title>
+  <link rel="stylesheet" href="../shared/theme.css" />
+  <link rel="stylesheet" href="logger.css" />
+</head>
+<body>
+  <div class="logger-shell">
+    <header class="logger-header">
+      <div class="logger-brand">
+        <span class="logger-logo" id="loggerLogo"></span>
+        <div>
+          <h1>Request logger</h1>
+          <div class="logger-sub" id="loggerSub">Live view of blocked requests, cosmetic hides, annoyances, and security warnings</div>
+        </div>
+      </div>
+      <div class="logger-controls">
+        <button class="btn btn-tonal btn-sm" id="btnSafeReport">Safe report</button>
+        <a class="btn btn-outlined btn-sm" href="https://github.com/pvrzz/cobalt/issues" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Report issue ↗</a>
+        <a class="btn btn-outlined btn-sm" href="https://github.com/pvrzz/cobalt/security/advisories/new" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Security report ↗</a>
+        <button class="btn btn-outlined btn-sm" id="btnPauseLive">Pause stream</button>
+        <button class="btn btn-outlined btn-sm" id="btnRefresh">Refresh</button>
+        <button class="btn btn-danger btn-sm" id="btnClear">Clear</button>
+      </div>
+    </header>
+
+    <div class="logger-toolbar">
+      <input type="text" class="field-input" id="searchInput" placeholder="Filter by URL, domain, rule, or type..." />
+      <div class="pill-filters" id="kindFilters">
+        <button class="pill active" data-kind="all">All</button>
+        <button class="pill" data-kind="blocked">Blocked</button>
+        <button class="pill" data-kind="warning">Warnings</button>
+        <button class="pill" data-kind="cosmetic">Cosmetic</button>
+        <button class="pill" data-kind="annoyance">Annoyances</button>
+        <button class="pill" data-kind="allowed">Allowed</button>
+      </div>
+    </div>
+
+    <main class="table-wrap">
+      <table class="log-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Type</th>
+            <th>Source / List</th>
+            <th>URL / Detail</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="logBody"></tbody>
+      </table>
+      <div class="empty-log" id="emptyLog">
+        No matching events yet. Browse websites to see Cobalt in action.
+      </div>
+    </main>
+  </div>
+
+  <div class="safe-modal-backdrop" id="safeModal" hidden role="dialog" aria-modal="true" aria-labelledby="safeModalTitle">
+    <div class="safe-modal">
+      <div class="safe-modal-head">
+        <h2 id="safeModalTitle">Shareable safe log report</h2>
+        <button type="button" class="btn btn-outlined btn-sm" id="btnCloseSafeModal">Close</button>
+      </div>
+      <p class="safe-modal-note">
+        Automatically removes query strings, tokens, cookies, emails, IP addresses, local file paths, API keys, allowlist domains, user rules, and custom list URLs. Review the preview before posting.
+      </p>
+      <label class="safe-opt">
+        <input type="checkbox" id="chkDomainsOnly" checked />
+        <span>Domains only (hide URL paths and page names for maximum privacy)</span>
+      </label>
+      <textarea class="safe-preview" id="safePreviewText" readonly spellcheck="false"></textarea>
+      <div class="safe-modal-actions">
+        <a class="btn btn-outlined btn-sm" href="https://github.com/pvrzz/cobalt/issues/new" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Open GitHub Issues ↗</a>
+        <button type="button" class="btn btn-outlined btn-sm" id="btnDownloadSafe">Download .md</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnCopySafe">Copy safe report</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cobalt-toast-host" id="toastHost"></div>
+  <script type="module" src="logger.js"></script>
+</body>
+</html>

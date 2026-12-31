@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "utm_name",
+              "utm_reader",
+              "utm_social",
+              "utm_social-type",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "yclid",
+              "twclid",
+              "ttclid",
+              "li_fat_id",
+              "epik",
+              "igshid",
+              "igsh",
+              "s_kwcid",
+              "mc_cid",
+              "mc_eid",
+              "_hsenc",
+              "_hsmi",
+              "hsCtaTracking",
+              "mkt_tok",
+              "oly_anon_id",
+              "oly_enc_id",
+              "rb_clickid",
+              "vero_id",
+              "vero_conv",
+              "wickedid",
+              "ns_mchannel",
+              "ns_source",
+              "ns_campaign",
+              "zanpid",
+              "pk_campaign",
+              "pk_kwd",
+              "pk_source",
+              "pk_medium",
+              "mtm_campaign",
+              "mtm_keyword",
+              "mtm_source",
+              "mtm_medium",
+              "mtm_content",
+              "guccounter",
+              "guce_referrer",
+              "guce_referrer_sig",
+              "_ga",
+              "_gl",
+              "icid",
+              "ncid",
+              "cmpid",
+              "ocid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "*",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  }
+]

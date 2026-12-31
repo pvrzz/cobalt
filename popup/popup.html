@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cobalt</title>
+  <link rel="stylesheet" href="../shared/theme.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-shell" id="app">
+    <header class="popup-header">
+      <div class="brand">
+        <span class="brand-icon" id="brandIcon"></span>
+        <span class="brand-name">Cobalt</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn-icon" id="btnCheckUpdates" title="Check filter updates"></button>
+        <button class="btn-icon" id="btnPauseGlobal" title="Pause or resume Cobalt"></button>
+        <button class="btn-icon" id="btnSidePanel" data-i18n-title="popupOpenSidePanel" title="Side panel"></button>
+        <button class="btn-icon" id="btnSettings" data-i18n-title="popupOpenSettings" title="Settings"></button>
+      </div>
+    </header>
+
+    <main class="popup-main">
+      <section class="hero-card" id="heroCard">
+        <div class="site-host" id="siteHost">—</div>
+        <div class="blocked-headline">Blocked: <span id="statPage">0</span></div>
+        <div class="blocked-sub">Total blocked: <span id="statTotal">0</span></div>
+
+        <button class="big-toggle" id="powerBtn" role="switch" aria-checked="true" aria-label="Toggle protection on this site">
+          <span class="big-toggle-thumb" id="powerThumbIcon"></span>
+        </button>
+
+        <div class="status-pill" id="statusPill">Protection active</div>
+      </section>
+
+      <div class="tabs-bar" id="popupTabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="actions" role="tab">Actions</button>
+        <button type="button" class="tab-btn" data-tab="stats" role="tab">Statistics</button>
+      </div>
+
+      <section class="tab-panel" id="panelActions">
+        <div class="segmented" id="modeSegmented" role="radiogroup" aria-label="Filtering mode">
+          <button type="button" data-mode="none" data-i18n="modeNone">Off</button>
+          <button type="button" data-mode="basic" data-i18n="modeBasic">Basic</button>
+          <button type="button" data-mode="optimal" data-i18n="modeOptimal">Optimal</button>
+          <button type="button" data-mode="complete" data-i18n="modeComplete">Complete</button>
+        </div>
+
+        <div class="action-list">
+          <button class="action-row" id="btnPick">
+            <span class="action-icon warn" id="pickIcon"></span>
+            <span>Block ads manually</span>
+          </button>
+          <button class="action-row" id="btnClear">
+            <span class="action-icon accent" id="clearIcon"></span>
+            <span>Clear annoyances</span>
+          </button>
+          <button class="action-row" id="btnLogger">
+            <span class="action-icon primary" id="loggerIcon"></span>
+            <span>Open filtering log</span>
+          </button>
+          <button class="action-row" id="btnCheckSecurity">
+            <span class="action-icon neutral" id="securityIcon"></span>
+            <span>Check website security</span>
+          </button>
+        </div>
+
+        <div class="security-result" id="securityResult" hidden></div>
+      </section>
+
+      <section class="tab-panel" id="panelStats" hidden>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="statNetwork">0</div>
+            <div class="stat-label">Network blocked</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statCosmetic">0</div>
+            <div class="stat-label">Cosmetic hidden</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statAnnoyances">0</div>
+            <div class="stat-label">Annoyances cleared</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statWarnings">0</div>
+            <div class="stat-label">Security warnings</div>
+          </div>
+        </div>
+        <div class="top-sites-card" id="topSitesCard"></div>
+      </section>
+    </main>
+
+    <footer class="popup-footer">
+      <button class="footer-link" id="btnOpenFilters">
+        <span id="filtersSummary">0 active filter lists</span>
+        <span class="chevron" id="footerChevron"></span>
+      </button>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

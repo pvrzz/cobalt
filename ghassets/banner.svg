@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1C2027"/>
+      <stop offset="55%" stop-color="#20242C"/>
+      <stop offset="100%" stop-color="#262B35"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 180) scale(340 240)">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shield" x1="16" y1="8" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A8C7FA"/>
+      <stop offset="35%" stop-color="#5B94F2"/>
+      <stop offset="100%" stop-color="#1E4B9E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="360" rx="24" fill="url(#bg)"/>
+  <rect x="0.75" y="0.75" width="1278.5" height="358.5" rx="23.25" stroke="#BED0E8" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect width="1280" height="360" rx="24" fill="url(#glow)"/>
+
+  <g transform="translate(110 92) scale(1.38)">
+    <path d="M64 10L109 26.5C111.5 27.4 113 29.8 113 32.4V59.5C113 88.2 93.4 108.6 66.2 117.3C64.8 117.8 63.2 117.8 61.8 117.3C34.6 108.6 15 88.2 15 59.5V32.4C15 29.8 16.5 27.4 19 26.5L64 10Z" fill="url(#shield)"/>
+    <path d="M64 10V117.6C64.7 117.6 65.5 117.5 66.2 117.3C93.4 108.6 113 88.2 113 59.5V32.4C113 29.8 111.5 27.4 109 26.5L64 10Z" fill="#0F172A" fill-opacity="0.16"/>
+    <path d="M81.5 47.5C77.2 42.6 70.9 39.5 64 39.5C50.7 39.5 40 50.2 40 63.5C40 76.8 50.7 87.5 64 87.5C71.1 87.5 77.6 84.3 82 79.2" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="80" cy="63.5" r="6" fill="#93C5FD"/>
+  </g>
+
+  <g font-family="Segoe UI, system-ui, -apple-system, Roboto, sans-serif">
+    <text x="328" y="168" fill="#EDF2FB" font-size="80" font-weight="700" letter-spacing="-2.5">Cobalt</text>
+    <text x="332" y="218" fill="#A8B3C6" font-size="25" font-weight="400">Fast Manifest V3 ad blocker, tracker shield &amp; annoyance clearer</text>
+
+    <g transform="translate(332 252)">
+      <rect width="142" height="36" rx="18" fill="#2B4570"/>
+      <text x="71" y="23" text-anchor="middle" fill="#D3E3FD" font-size="14" font-weight="600">Manifest V3</text>
+
+      <rect x="156" width="166" height="36" rx="18" fill="#313845" stroke="#BED0E8" stroke-opacity="0.16"/>
+      <text x="239" y="23" text-anchor="middle" fill="#EDF2FB" font-size="14" font-weight="500">uBlock Origin Lists</text>
+
+      <rect x="336" width="164" height="36" rx="18" fill="#313845" stroke="#BED0E8" stroke-opacity="0.16"/>
+      <text x="418" y="23" text-anchor="middle" fill="#EDF2FB" font-size="14" font-weight="500">Zero Telemetry</text>
+
+      <rect x="514" width="146" height="36" rx="18" fill="#313845" stroke="#BED0E8" stroke-opacity="0.16"/>
+      <text x="587" y="23" text-anchor="middle" fill="#EDF2FB" font-size="14" font-weight="500">MIT Licensed</text>
+    </g>
+  </g>
+</svg>

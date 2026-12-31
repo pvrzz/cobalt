@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" fill="none">
+  <defs>
+    <linearGradient id="sbg" x1="0" y1="0" x2="1280" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#191D24"/>
+      <stop offset="60%" stop-color="#20242C"/>
+      <stop offset="100%" stop-color="#283040"/>
+    </linearGradient>
+    <radialGradient id="sglow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(640 220) scale(460 300)">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ssh" x1="16" y1="8" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A8C7FA"/>
+      <stop offset="35%" stop-color="#5B94F2"/>
+      <stop offset="100%" stop-color="#1E4B9E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#sbg)"/>
+  <rect width="1280" height="640" fill="url(#sglow)"/>
+  <g transform="translate(552 106) scale(1.38)">
+    <path d="M64 10L109 26.5C111.5 27.4 113 29.8 113 32.4V59.5C113 88.2 93.4 108.6 66.2 117.3C64.8 117.8 63.2 117.8 61.8 117.3C34.6 108.6 15 88.2 15 59.5V32.4C15 29.8 16.5 27.4 19 26.5L64 10Z" fill="url(#ssh)"/>
+    <path d="M64 10V117.6C64.7 117.6 65.5 117.5 66.2 117.3C93.4 108.6 113 88.2 113 59.5V32.4C113 29.8 111.5 27.4 109 26.5L64 10Z" fill="#0F172A" fill-opacity="0.16"/>
+    <path d="M81.5 47.5C77.2 42.6 70.9 39.5 64 39.5C50.7 39.5 40 50.2 40 63.5C40 76.8 50.7 87.5 64 87.5C71.1 87.5 77.6 84.3 82 79.2" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="80" cy="63.5" r="6" fill="#93C5FD"/>
+  </g>
+  <g font-family="Segoe UI, system-ui, -apple-system, Roboto, sans-serif" text-anchor="middle">
+    <text x="640" y="382" fill="#EDF2FB" font-size="84" font-weight="700" letter-spacing="-2.5">Cobalt</text>
+    <text x="640" y="438" fill="#A8B3C6" font-size="27">Manifest V3 Ad Blocker, Tracker Shield &amp; Security</text>
+    <text x="640" y="546" fill="#7E899D" font-size="19" font-weight="500">github.com/pvrzz/cobalt  ·  pvrz.lol</text>
+  </g>
+</svg>

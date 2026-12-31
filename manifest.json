@@ -1,0 +1,261 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "short_name": "Cobalt",
+  "version": "1.0.0",
+  "homepage_url": "https://github.com/pvrzz/cobalt",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Cobalt",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "popup/popup.html?view=sidepanel"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none';"
+  },
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
+    "declarativeNetRequestFeedback",
+    "storage",
+    "alarms",
+    "contextMenus",
+    "scripting",
+    "tabs",
+    "activeTab",
+    "sidePanel",
+    "privacy",
+    "webNavigation",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content/cosmetic.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ad_base",
+        "enabled": true,
+        "path": "rulesets/ad_base.json"
+      },
+      {
+        "id": "ad_mobile",
+        "enabled": false,
+        "path": "rulesets/ad_mobile.json"
+      },
+      {
+        "id": "ad_search",
+        "enabled": true,
+        "path": "rulesets/ad_search.json"
+      },
+      {
+        "id": "ad_video",
+        "enabled": true,
+        "path": "rulesets/ad_video.json"
+      },
+      {
+        "id": "privacy_trackers",
+        "enabled": true,
+        "path": "rulesets/privacy_trackers.json"
+      },
+      {
+        "id": "privacy_query_params",
+        "enabled": true,
+        "path": "rulesets/privacy_query_params.json"
+      },
+      {
+        "id": "privacy_cname",
+        "enabled": false,
+        "path": "rulesets/privacy_cname.json"
+      },
+      {
+        "id": "privacy_fingerprint",
+        "enabled": false,
+        "path": "rulesets/privacy_fingerprint.json"
+      },
+      {
+        "id": "social_widgets",
+        "enabled": false,
+        "path": "rulesets/social_widgets.json"
+      },
+      {
+        "id": "social_embeds",
+        "enabled": false,
+        "path": "rulesets/social_embeds.json"
+      },
+      {
+        "id": "annoy_cookies",
+        "enabled": true,
+        "path": "rulesets/annoy_cookies.json"
+      },
+      {
+        "id": "annoy_popups",
+        "enabled": false,
+        "path": "rulesets/annoy_popups.json"
+      },
+      {
+        "id": "annoy_app_banners",
+        "enabled": false,
+        "path": "rulesets/annoy_app_banners.json"
+      },
+      {
+        "id": "annoy_widgets",
+        "enabled": false,
+        "path": "rulesets/annoy_widgets.json"
+      },
+      {
+        "id": "annoy_anti_adblock",
+        "enabled": false,
+        "path": "rulesets/annoy_anti_adblock.json"
+      },
+      {
+        "id": "sec_malware",
+        "enabled": true,
+        "path": "rulesets/sec_malware.json"
+      },
+      {
+        "id": "sec_miners",
+        "enabled": true,
+        "path": "rulesets/sec_miners.json"
+      },
+      {
+        "id": "sec_scams",
+        "enabled": true,
+        "path": "rulesets/sec_scams.json"
+      },
+      {
+        "id": "other_unbreak",
+        "enabled": true,
+        "path": "rulesets/other_unbreak.json"
+      },
+      {
+        "id": "other_noise",
+        "enabled": false,
+        "path": "rulesets/other_noise.json"
+      },
+      {
+        "id": "other_experimental",
+        "enabled": false,
+        "path": "rulesets/other_experimental.json"
+      },
+      {
+        "id": "lang_ru",
+        "enabled": false,
+        "path": "rulesets/lang_ru.json"
+      },
+      {
+        "id": "lang_de",
+        "enabled": false,
+        "path": "rulesets/lang_de.json"
+      },
+      {
+        "id": "lang_fr",
+        "enabled": false,
+        "path": "rulesets/lang_fr.json"
+      },
+      {
+        "id": "lang_es",
+        "enabled": false,
+        "path": "rulesets/lang_es.json"
+      },
+      {
+        "id": "lang_pt",
+        "enabled": false,
+        "path": "rulesets/lang_pt.json"
+      },
+      {
+        "id": "lang_zh",
+        "enabled": false,
+        "path": "rulesets/lang_zh.json"
+      },
+      {
+        "id": "lang_ja",
+        "enabled": false,
+        "path": "rulesets/lang_ja.json"
+      },
+      {
+        "id": "lang_ko",
+        "enabled": false,
+        "path": "rulesets/lang_ko.json"
+      },
+      {
+        "id": "lang_pl",
+        "enabled": false,
+        "path": "rulesets/lang_pl.json"
+      },
+      {
+        "id": "lang_it",
+        "enabled": false,
+        "path": "rulesets/lang_it.json"
+      },
+      {
+        "id": "lang_nl",
+        "enabled": false,
+        "path": "rulesets/lang_nl.json"
+      },
+      {
+        "id": "lang_tr",
+        "enabled": false,
+        "path": "rulesets/lang_tr.json"
+      },
+      {
+        "id": "lang_ar",
+        "enabled": false,
+        "path": "rulesets/lang_ar.json"
+      }
+    ]
+  },
+  "commands": {
+    "toggle-site": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "__MSG_cmdToggleSite__"
+    },
+    "pick-element": {
+      "suggested_key": {
+        "default": "Alt+Shift+E"
+      },
+      "description": "__MSG_cmdPickElement__"
+    },
+    "clear-annoyances": {
+      "description": "__MSG_cmdClearAnnoyances__"
+    }
+  }
+}

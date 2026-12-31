@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Security warning — Cobalt</title>
+  <link rel="stylesheet" href="../shared/theme.css" />
+  <link rel="stylesheet" href="warning.css" />
+</head>
+<body data-severity="danger">
+  <main class="page">
+    <header class="page-bar">
+      <div class="brand">
+        <span class="mini-logo" id="miniLogo"></span>
+        <span>Cobalt</span>
+        <span class="brand-sep" id="previewSep" hidden>·</span>
+        <span class="brand-tag" id="previewNotice" hidden>Preview</span>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow" id="severityLabel">Phishing</div>
+          <h1 id="warnHeading">Deceptive site ahead</h1>
+          <p class="lead" id="warnLead">
+            Attackers on this page may try to trick you into sharing passwords, payment details, or personal information.
+          </p>
+        </div>
+        <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+      </section>
+
+      <div class="address-bar">
+        <span class="address-label">Blocked URL</span>
+        <span class="address-url" id="targetUrl">—</span>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-safety" id="btnGoBack">Back to safety</button>
+        <button class="btn btn-ghost" id="btnToggleDetails" aria-expanded="false" aria-controls="detailsPanel">Show details</button>
+      </div>
+
+      <section class="details-panel" id="detailsPanel" hidden>
+        <div class="surface-card">
+          <div class="card-head">
+            <span>Matched filter lists &amp; rules</span>
+            <span class="count-chip" id="matchCount">0 matches</span>
+          </div>
+          <div class="matches-list" id="matchesList"></div>
+          <div class="consent-area">
+            <div class="consent-checks">
+              <label class="checkbox-row" for="ackRisk">
+                <input type="checkbox" id="ackRisk" />
+                <span>I understand the risks and want to proceed anyway</span>
+              </label>
+              <label class="checkbox-row sub-check" for="permAllow">
+                <input type="checkbox" id="permAllow" disabled />
+                <span>Add this domain to my allowlist permanently</span>
+              </label>
+            </div>
+            <button class="btn btn-proceed" id="btnContinue" disabled>Proceed (unsafe)</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="warning.js"></script>
+</body>
+</html>

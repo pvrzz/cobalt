@@ -1,0 +1,212 @@
+.logger-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--c-bg);
+}
+
+.logger-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--c-divider);
+  background: var(--c-surface);
+  flex-wrap: wrap;
+}
+.logger-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logger-logo {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+}
+.logger-logo svg {
+  width: 28px;
+  height: 28px;
+}
+h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+.logger-sub {
+  font-size: 12.5px;
+  color: var(--c-text-secondary);
+}
+.logger-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.logger-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--c-divider);
+  flex-wrap: wrap;
+}
+.logger-toolbar .field-input {
+  flex: 1;
+  min-width: 240px;
+}
+.pill-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.pill {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--c-radius-pill);
+  border: 1px solid var(--c-border);
+  background: transparent;
+  color: var(--c-text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.pill:hover {
+  background: var(--c-surface-hover);
+  color: var(--c-text);
+}
+.pill.active {
+  background: var(--c-primary-container);
+  color: var(--c-on-primary-container);
+  border-color: transparent;
+}
+
+.table-wrap {
+  flex: 1;
+  overflow: auto;
+  padding: 0 24px 28px;
+}
+.log-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  margin-top: 8px;
+}
+.log-table th {
+  text-align: left;
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--c-divider);
+  color: var(--c-text-secondary);
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  background: var(--c-bg);
+  white-space: nowrap;
+}
+.log-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--c-divider);
+  vertical-align: middle;
+}
+.log-table tr:hover td {
+  background: var(--c-surface-hover);
+}
+.url-cell {
+  font-family: var(--c-mono);
+  font-size: 12px;
+  max-width: 460px;
+  word-break: break-all;
+}
+.time-cell {
+  font-family: var(--c-mono);
+  color: var(--c-text-secondary);
+  white-space: nowrap;
+}
+
+.empty-log {
+  text-align: center;
+  padding: 56px 20px;
+  color: var(--c-text-secondary);
+  font-size: 13.5px;
+}
+
+.logger-controls {
+  flex-wrap: wrap;
+}
+
+.safe-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(8, 11, 16, 0.68);
+  backdrop-filter: blur(4px);
+}
+.safe-modal-backdrop[hidden] {
+  display: none;
+}
+.safe-modal {
+  width: 100%;
+  max-width: 640px;
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: var(--c-surface-elevated, var(--c-surface));
+  border: 1px solid var(--c-border-strong, var(--c-border));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+}
+.safe-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.safe-modal-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+.safe-modal-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--c-text-secondary);
+}
+.safe-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--c-text);
+  cursor: pointer;
+}
+.safe-opt input {
+  accent-color: var(--c-primary);
+}
+.safe-preview {
+  width: 100%;
+  min-height: 220px;
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--c-border);
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--c-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+}
+.safe-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
