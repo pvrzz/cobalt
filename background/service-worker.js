@@ -300,6 +300,20 @@ async function queryVirusTotalBatch(hosts, apiKey) {
   return hits;
 }
 
+const ALLOWED_CUSTOM_WARN_CATEGORIES = new Set([
+  'Content warning',
+  'Adult content',
+  'Distraction / Focus',
+  'Security threat',
+  'Custom Warning',
+]);
+
+function normalizeWarningCategory(raw, isSecurity = false) {
+  const s = String(raw || '').trim();
+  if (ALLOWED_CUSTOM_WARN_CATEGORIES.has(s)) return s;
+  return isSecurity ? 'Security threat' : 'Content warning';
+}
+
 const BUILTIN_SECURITY_META = {
   sec_malware: { name: 'Malware & Phishing Protection', category: 'Malware / Phishing' },
   sec_miners: { name: 'Cryptomining Blocker', category: 'Cryptojacking' },
@@ -1692,7 +1706,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           isPriority: Boolean(preset?.isPriority),
           rulePriority: preset?.rulePriority || (preset?.isPriority ? 30 : 15),
           isIpsum: Boolean(preset?.isIpsum),
-          warningCategory: preset?.warningCategory || (msg.isSecurityFeed ? 'Security Threat' : null),
+          warningCategory: preset?.warningCategory || (msg.isSecurityFeed ? normalizeWarningCategory(msg.warningCategory, false) : null),
           enabled: true,
           ruleCount: 0,
           cosmeticCount: 0,
@@ -1736,8 +1750,14 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         const text = String(msg.text || '').slice(0, 1_500_000);
         const mode = msg.mode === 'whitelist' ? 'whitelist' : 'block';
         const isSecurityFeed = Boolean(msg.isSecurityFeed);
+        const warningCategory = isSecurityFeed ? normalizeWarningCategory(msg.warningCategory, false) : null;
         const id = `custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-        const compiled = compileFilterText(text, 1, 3000, 15, { mode });
+        const compiled = compileFilterText(text, 1, 3000, 15, {
+          mode,
+          maxThreatDomains: isSecurityFeed ? 350000 : 25000,
+          maxThreatUrls: isSecurityFeed ? 50000 : 15000,
+          maxThreatIps: isSecurityFeed ? 50000 : 15000,
+        });
         const bag = (await chrome.storage.local.get(CUSTOM_CONTENT_KEY))?.[CUSTOM_CONTENT_KEY] || {};
         bag[id] = text.slice(0, 1_500_000);
         await chrome.storage.local.set({ [CUSTOM_CONTENT_KEY]: bag });
@@ -1748,7 +1768,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           source: 'file',
           mode,
           isSecurityFeed,
-          warningCategory: isSecurityFeed ? 'Custom Security List' : null,
+          warningCategory,
           enabled: true,
           ruleCount: compiled.stats.dnrCount,
           cosmeticCount: compiled.stats.cosmeticCount,

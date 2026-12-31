@@ -190,21 +190,35 @@ function renderCustomGroupDetail() {
   const customLists = settings.customLists || [];
 
   const installedHtml = customLists.length
-    ? customLists.map((l) => `
+    ? customLists.map((l) => {
+        const isWarnOn = Boolean(l.isSecurityFeed && l.mode !== 'whitelist');
+        const warnCat = l.warningCategory || 'Content warning';
+        const isSecCat = /security|phish|malware|scam|crypto|ip/i.test(warnCat);
+        return `
         <div class="filter-item-row">
           <div class="filter-item-main">
             <div class="filter-item-title">
               <span>${esc(l.name)}</span>
               <span class="badge">${esc(l.source === 'file' ? 'File' : 'URL')}</span>
               ${l.mode === 'whitelist' ? '<span class="badge badge-accent">Whitelist</span>' : ''}
-              ${l.isSecurityFeed ? `<span class="badge badge-danger">${esc(l.warningCategory || 'Security')}</span>` : ''}
+              ${isWarnOn ? `<span class="badge ${isSecCat ? 'badge-danger' : 'badge-accent'}">${esc(warnCat)}</span>` : ''}
               ${l.error ? `<span class="badge badge-warn">Error: ${esc(l.error)}</span>` : ''}
             </div>
             ${l.url ? `<div class="filter-item-desc" style="word-break:break-all;font-family:var(--c-mono);font-size:11.5px;">${esc(l.url)}</div>` : ''}
             <div class="filter-item-meta">
               <span>${formatNumber(l.ruleCount || 0)} rules</span>
               ${l.cosmeticCount ? `<span>${formatNumber(l.cosmeticCount)} cosmetic</span>` : ''}
+              ${l.threatCount ? `<span>${formatNumber(l.threatCount)} warning entries</span>` : ''}
               <span>Updated: ${esc(formatDateTime(l.lastUpdated))}</span>
+              ${l.mode !== 'whitelist' ? `
+                <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--c-text-secondary);">
+                  <span>Screen warning</span>
+                  <span class="cobalt-switch" style="transform:scale(0.82);transform-origin:left center;">
+                    <input type="checkbox" data-toggle-custom-warn="${esc(l.id)}" ${isWarnOn ? 'checked' : ''} />
+                    <span class="cobalt-switch-track"></span>
+                  </span>
+                </label>
+              ` : ''}
             </div>
           </div>
           <div class="filter-item-actions">
@@ -215,24 +229,43 @@ function renderCustomGroupDetail() {
             </label>
           </div>
         </div>
-      `).join('')
-    : `<div class="empty-state">${icon('custom')}<div>No custom filter lists yet.</div><div style="font-size:12px;margin-top:4px;">Add your own list from a URL or local file above.</div></div>`;
+      `;
+      }).join('')
+    : `<div class="empty-state">${icon('custom')}<div>No custom filter lists yet.</div><div style="font-size:12px;margin-top:4px;">Add your own list from a URL, import a file, or download the template below.</div></div>`;
 
   return `
     <button type="button" class="back-btn" id="btnBackFilters">${icon('arrowLeft')}<span>${esc(t('backToFilters'))}</span></button>
     ${pageHero('custom', t('groupCustom'), 'Add your own filter lists from a URL or local file')}
 
     <div class="custom-add-card">
-      <div style="font-weight:600;font-size:13.5px;">${esc(t('addFromUrl'))}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div style="font-weight:600;font-size:13.5px;">${esc(t('addFromUrl'))}</div>
+        <button class="btn btn-outlined btn-sm" id="btnDownloadCustomTemplate">${icon('download')}<span>Download template</span></button>
+      </div>
       <div class="custom-add-row">
         <input type="text" class="field-input" id="customUrlName" placeholder="Name (optional)" />
         <input type="url" class="field-input" id="customUrlInput" placeholder="https://example.com/filter.txt" />
         <button class="btn btn-primary" id="btnAddCustomUrl">${icon('plus')}<span>Add</span></button>
         <button class="btn btn-outlined" id="btnImportFilterFile">${icon('upload')}<span>${esc(t('addFromFile'))}</span></button>
       </div>
-      <div class="custom-opts-row">
-        <label><input type="checkbox" id="customIsSecurity" /> Show warning screen for flagged sites</label>
-        <label><input type="checkbox" id="customIsWhitelist" /> Treat as whitelist</label>
+      <div class="custom-opts-row" style="gap:16px;align-items:center;flex-wrap:wrap;">
+        <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;">
+          <span class="cobalt-switch">
+            <input type="checkbox" id="customIsSecurity" />
+            <span class="cobalt-switch-track"></span>
+          </span>
+          <span>Show warning screen</span>
+        </label>
+        <select class="field-select" id="customWarnCategory" aria-label="Warning type" style="min-width:170px;" disabled>
+          <option value="Content warning">Content warning</option>
+          <option value="Adult content">Adult content</option>
+          <option value="Distraction / Focus">Distraction / Focus</option>
+          <option value="Security threat">Security threat</option>
+        </select>
+        <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;">
+          <input type="checkbox" id="customIsWhitelist" />
+          <span>Treat as whitelist</span>
+        </label>
       </div>
     </div>
 
@@ -666,6 +699,7 @@ function renderTracking() {
   `;
 }
 
+// ── Render: Allowlist ───────────────────────────────────────────
 function buildLineNumbers(text) {
   const count = Math.max(10, String(text || '').split('\n').length);
   return Array.from({ length: count }, (_, i) => i + 1).join('\n');
@@ -720,6 +754,7 @@ function renderAllowlist() {
   `;
 }
 
+// ── Render: User Rules ──────────────────────────────────────────
 function renderUserRules() {
   const lines = (settings.userRules || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
   const q = userRuleSearch.trim().toLowerCase();
@@ -791,6 +826,7 @@ function renderUserRules() {
   `;
 }
 
+// ── Render: General (clean core settings & quick links) ─────────
 function renderGeneral() {
   return `
     ${pageHero('settings', t('generalTitle'), 'Core filtering mode, security warnings, and backup controls')}
@@ -885,7 +921,7 @@ function renderGeneral() {
           <div class="setting-desc">Open a bug report or privately disclose a security issue on GitHub</div>
         </div>
         <div class="setting-control">
-          <a class="btn btn-outlined btn-sm" href="https://github.com/pvrzz/cobalt/issues" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">${icon('externalLink')}<span>Report an issue</span></a>
+          <a class="btn btn-outlined btn-sm" href="https:
           <a class="btn btn-outlined btn-sm" href="https://github.com/pvrzz/cobalt/security/advisories/new" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">${icon('security')}<span>Report vulnerability</span></a>
         </div>
       </div>
@@ -906,6 +942,7 @@ function renderGeneral() {
   `;
 }
 
+// ── Render: Customization (Dedicated Tab) ───────────────────────
 function renderCustomization() {
   const detectedLang = getEffectiveLocale();
   const isCustomFont = settings.fontPreset === 'custom';
@@ -1138,6 +1175,7 @@ function renderLimits() {
   `;
 }
 
+// ── Main Render Dispatcher ──────────────────────────────────────
 function render() {
   setActiveNav();
   const root = document.getElementById('viewRoot');
@@ -1165,6 +1203,7 @@ function render() {
 function bindViewEvents() {
   const root = document.getElementById('viewRoot');
 
+  // Common boolean toggles
   for (const input of root.querySelectorAll('input[data-bool-setting]')) {
     input.addEventListener('change', async () => {
       const key = input.dataset.boolSetting;
@@ -1176,6 +1215,7 @@ function bindViewEvents() {
     });
   }
 
+  // Filters: check for updates
   document.getElementById('btnCheckUpdates')?.addEventListener('click', async () => {
     if (isCheckingUpdates) return;
     isCheckingUpdates = true;
@@ -1191,6 +1231,7 @@ function bindViewEvents() {
     }
   });
 
+  // Filters: search & status dropdown
   const searchEl = document.getElementById('filterSearchInput');
   if (searchEl) {
     searchEl.addEventListener('input', () => {
@@ -1206,6 +1247,7 @@ function bindViewEvents() {
     render();
   });
 
+  // Filters: drill-down & back
   for (const btn of root.querySelectorAll('[data-open-group]')) {
     btn.addEventListener('click', () => {
       activeFilterGroup = btn.dataset.openGroup;
@@ -1217,6 +1259,7 @@ function bindViewEvents() {
     render();
   });
 
+  // Filters: group master toggle
   for (const chk of root.querySelectorAll('input[data-toggle-group]')) {
     chk.addEventListener('change', async () => {
       const gid = chk.dataset.toggleGroup;
@@ -1251,6 +1294,7 @@ function bindViewEvents() {
     });
   }
 
+  // Managed curated feed toggle (auto-fetches when toggled ON for the first time, warns on overlap/conflicts)
   for (const chk of root.querySelectorAll('input[data-toggle-managed]')) {
     chk.addEventListener('change', async () => {
       const presetId = chk.dataset.toggleManaged;
@@ -1288,6 +1332,7 @@ function bindViewEvents() {
     });
   }
 
+  // Filters: individual built-in toggle (warns on experimental / conflicting lists)
   for (const chk of root.querySelectorAll('input[data-toggle-filter]')) {
     chk.addEventListener('change', async () => {
       const fid = chk.dataset.toggleFilter;
@@ -1310,6 +1355,7 @@ function bindViewEvents() {
     });
   }
 
+  // Custom group: install / sync uBlock Origin Priority Pack
   document.getElementById('btnInstallUboPack')?.addEventListener('click', async (e) => {
     const btn = e.currentTarget;
     btn.disabled = true;
@@ -1324,16 +1370,62 @@ function bindViewEvents() {
     }
   });
 
+  // Custom group: warning slider + category sync & template download
+  const syncCustomWarnControls = () => {
+    const isSec = document.getElementById('customIsSecurity');
+    const isWl = document.getElementById('customIsWhitelist');
+    const catSel = document.getElementById('customWarnCategory');
+    if (!isSec || !isWl || !catSel) return;
+    if (isWl.checked) {
+      isSec.checked = false;
+      isSec.disabled = true;
+      catSel.disabled = true;
+    } else {
+      isSec.disabled = false;
+      catSel.disabled = !isSec.checked;
+    }
+  };
+  document.getElementById('customIsSecurity')?.addEventListener('change', syncCustomWarnControls);
+  document.getElementById('customIsWhitelist')?.addEventListener('change', syncCustomWarnControls);
+  document.getElementById('btnDownloadCustomTemplate')?.addEventListener('click', () => {
+    const template = [
+      '! Title: My Custom Cobalt List',
+      '! Toggle "Show warning screen" when importing to show Cobalt\'s warning page on visit.',
+      '! Supported formats (one rule per line):',
+      '!   ||example.com^             (Adblock domain rule)',
+      '!   example.org                (Plain domain)',
+      '!   127.0.0.1 tracker.example  (Hosts format)',
+      '!   https://bad.example/path   (Exact URL)',
+      '!   203.0.113.10               (Public IPv4 address)',
+      '!   @@||trusted.example.com^   (Allow / exception rule)',
+      '!   example.com##.promo-banner (Element hiding rule)',
+      '',
+      '||distracting-site.example^',
+      'another-site.example',
+      '',
+    ].join('\n');
+    const blob = new Blob([template], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'cobalt-custom-filter-template.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+    toast('Downloaded template');
+  });
+
+  // Custom group: add from URL
   document.getElementById('btnAddCustomUrl')?.addEventListener('click', async (e) => {
     const url = document.getElementById('customUrlInput').value.trim();
     const name = document.getElementById('customUrlName').value.trim();
-    const isSecurityFeed = document.getElementById('customIsSecurity').checked;
     const mode = document.getElementById('customIsWhitelist').checked ? 'whitelist' : 'block';
+    const isSecurityFeed = mode !== 'whitelist' && document.getElementById('customIsSecurity').checked;
+    const warningCategory = isSecurityFeed ? (document.getElementById('customWarnCategory')?.value || 'Content warning') : null;
     if (!url || !/^https?:\/\//i.test(url)) return toast('Enter a valid http(s) filter URL');
     const btn = e.currentTarget;
     btn.disabled = true;
     toast('Fetching & compiling list...');
-    const res = await chrome.runtime.sendMessage({ type: 'COBALT_ADD_CUSTOM_URL', url, name, isSecurityFeed, mode });
+    const res = await chrome.runtime.sendMessage({ type: 'COBALT_ADD_CUSTOM_URL', url, name, isSecurityFeed, warningCategory, mode });
     btn.disabled = false;
     if (!res?.ok) return toast(`Failed: ${res?.error || 'Could not fetch URL'}`);
     settings = await loadSettings();
@@ -1341,10 +1433,12 @@ function bindViewEvents() {
     toast(`Added "${res.entry.name}" (${res.entry.ruleCount} DNR rules)`);
   });
 
+  // Custom group: import from file
   document.getElementById('btnImportFilterFile')?.addEventListener('click', () => {
     document.getElementById('hiddenFilterFile').click();
   });
 
+  // Custom group: one-click subscribe preset
   for (const btn of root.querySelectorAll('button[data-subscribe-preset]')) {
     btn.addEventListener('click', async () => {
       const presetId = btn.dataset.subscribePreset;
@@ -1366,6 +1460,7 @@ function bindViewEvents() {
     });
   }
 
+  // IPsum level selector
   document.getElementById('ipsumLevelSel')?.addEventListener('change', async (e) => {
     const level = Number(e.target.value);
     toast(`Updating IPsum to level ${level}+...`);
@@ -1375,12 +1470,26 @@ function bindViewEvents() {
     toast(`IPsum set to level ${level}+`);
   });
 
+  // Custom list toggle / delete
   for (const chk of root.querySelectorAll('input[data-toggle-custom]')) {
     chk.addEventListener('change', async () => {
       const id = chk.dataset.toggleCustom;
       const customLists = (settings.customLists || []).map((l) => (l.id === id ? { ...l, enabled: chk.checked } : l));
       await persist({ customLists });
       render();
+    });
+  }
+  for (const chk of root.querySelectorAll('input[data-toggle-custom-warn]')) {
+    chk.addEventListener('change', async () => {
+      const id = chk.dataset.toggleCustomWarn;
+      const customLists = (settings.customLists || []).map((l) =>
+        l.id === id
+          ? { ...l, isSecurityFeed: chk.checked, warningCategory: chk.checked ? (l.warningCategory || 'Content warning') : null }
+          : l
+      );
+      await persist({ customLists });
+      render();
+      toast(chk.checked ? 'Screen warning enabled' : 'Screen warning disabled');
     });
   }
   for (const btn of root.querySelectorAll('button[data-delete-custom]')) {
@@ -1392,6 +1501,7 @@ function bindViewEvents() {
     });
   }
 
+  // Allowlist editor
   const alEditor = document.getElementById('allowlistEditor');
   const alGutter = document.getElementById('allowlistGutter');
   if (alEditor && alGutter) {
@@ -1411,6 +1521,7 @@ function bindViewEvents() {
     toast(`Saved ${parsed.length} allowlisted domains`);
   });
 
+  // User rules
   document.getElementById('btnToggleSyntax')?.addEventListener('click', () => {
     userRuleSyntaxOpen = !userRuleSyntaxOpen;
     render();
@@ -1465,6 +1576,7 @@ function bindViewEvents() {
     toast('User rules saved & compiled');
   });
 
+  // General: Theme, Accent, Font, Language, Mode, Search Ads, Warning preview, Export/Import
   document.getElementById('themeModeSelect')?.addEventListener('change', async (e) => {
     await persist({ themeMode: e.target.value }, false);
     applyTheme(settings);
@@ -1544,6 +1656,7 @@ function bindViewEvents() {
     document.getElementById('hiddenBackupFile').click();
   });
 
+  // Additional settings
   document.getElementById('updateIntervalSelect')?.addEventListener('change', async (e) => {
     await persist({ updateIntervalHours: Number(e.target.value) });
     toast('Update schedule updated');
@@ -1569,18 +1682,21 @@ function bindViewEvents() {
   });
 }
 
+// ── File Upload Handlers ────────────────────────────────────────
 document.getElementById('hiddenFilterFile').addEventListener('change', async (e) => {
   const file = e.target.files?.[0];
   e.target.value = '';
   if (!file) return;
   const text = await file.text();
-  const isSecurityFeed = Boolean(document.getElementById('customIsSecurity')?.checked);
   const mode = document.getElementById('customIsWhitelist')?.checked ? 'whitelist' : 'block';
+  const isSecurityFeed = mode !== 'whitelist' && Boolean(document.getElementById('customIsSecurity')?.checked);
+  const warningCategory = isSecurityFeed ? (document.getElementById('customWarnCategory')?.value || 'Content warning') : null;
   const res = await chrome.runtime.sendMessage({
     type: 'COBALT_ADD_CUSTOM_FILE',
     name: file.name,
     text,
     isSecurityFeed,
+    warningCategory,
     mode,
   });
   if (!res?.ok) return toast('Failed to import filter file');
@@ -1608,6 +1724,7 @@ document.getElementById('hiddenBackupFile').addEventListener('change', async (e)
   }
 });
 
+// ── Sidebar Navigation ──────────────────────────────────────────
 document.getElementById('sidebarNav').addEventListener('click', async (e) => {
   const btn = e.target.closest('.nav-item[data-tab]');
   if (!btn) return;
@@ -1625,6 +1742,7 @@ document.getElementById('navOpenLogger').addEventListener('click', () => {
   chrome.tabs.create({ url: chrome.runtime.getURL('logger/logger.html') });
 });
 
+// Top Chrome Settings search pill live navigation
 const SECURITY_JUMP_KEYWORDS = ['cloudflare', 'quad9', 'virustotal', 'safe browsing', 'dns', 'api'];
 const ANNOYANCE_JUMP_KEYWORDS = ['cookie reject', 'scroll', 'frozen', 'unlock', 'anti-adblock'];
 

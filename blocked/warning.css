@@ -36,6 +36,25 @@ body[data-severity="amber"] {
   --w-art-soft: rgba(255, 255, 255, 0.12);
 }
 
+body[data-severity="info"] {
+  --w-bg-top: #1d3557;
+  --w-bg-bot: #13233b;
+  --w-ink: #ffffff;
+  --w-ink-muted: rgba(232, 240, 254, 0.80);
+  --w-ink-subtle: rgba(232, 240, 254, 0.58);
+  --w-accent: #a8c7fa;
+  --w-accent-strong: #c2d7fa;
+  --w-card: rgba(12, 20, 34, 0.36);
+  --w-card-head: rgba(255, 255, 255, 0.05);
+  --w-border: rgba(194, 215, 250, 0.18);
+  --w-divider: rgba(194, 215, 250, 0.11);
+  --w-btn-bg: #ffffff;
+  --w-btn-fg: #132a52;
+  --w-art-main: #7cacf8;
+  --w-art-mid: #3a6bc4;
+  --w-art-soft: rgba(255, 255, 255, 0.12);
+}
+
 :root[data-theme="light"] body[data-severity="danger"] {
   --w-bg-top: #b3261e;
   --w-bg-bot: #8c1d18;
@@ -43,6 +62,10 @@ body[data-severity="amber"] {
 :root[data-theme="light"] body[data-severity="amber"] {
   --w-bg-top: #a06200;
   --w-bg-bot: #7c4b00;
+}
+:root[data-theme="light"] body[data-severity="info"] {
+  --w-bg-top: #1b4f9c;
+  --w-bg-bot: #143a73;
 }
 
 body {

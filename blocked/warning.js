@@ -12,7 +12,7 @@ const DEMO_WARNINGS = {
     matches: [
       { listId: 'ext_phishing_army', listName: 'Phishing Army Extended', category: 'Phishing', pattern: 'login-security-verify.example' },
       { listId: 'ext_openphish', listName: 'OpenPhish Community Feed', category: 'Phishing', pattern: 'https://login-security-verify.example/account/update' },
-      { listId: 'ext_evildb_phishing', listName: 'Evil-DB Phishing Domains', category: 'Phishing', pattern: 'login-security-verify.example' },
+      { listId: 'ext_phishing_filter', listName: 'Phishing Domains Blocklist (malware-filter)', category: 'Phishing', pattern: 'login-security-verify.example' },
     ],
   },
   scam: {
@@ -49,8 +49,24 @@ const DEMO_WARNINGS = {
     isPreview: true,
     matches: [
       { listId: 'ext_ipsum', listName: 'IPsum (Level 3+)', category: 'Malicious IP', pattern: '198.51.100.42' },
-      { listId: 'ext_evildb_malware_ips', listName: 'Evil-DB Malware IPs', category: 'Malware IP', pattern: '198.51.100.42' },
-      { listId: 'ext_evildb_c2_ips', listName: 'Evil-DB Botnet C2 IPs', category: 'Botnet C2 IP', pattern: '198.51.100.42' },
+      { listId: 'ext_cinsscore_ips', listName: 'CINS Army Malicious IPs', category: 'Malware IP', pattern: '198.51.100.42' },
+      { listId: 'ext_emergingthreats_ips', listName: 'Emerging Threats Compromised IPs', category: 'Botnet C2 IP', pattern: '198.51.100.42' },
+    ],
+  },
+  adult: {
+    url: 'https://adult-site.example/',
+    host: 'adult-site.example',
+    isPreview: true,
+    matches: [
+      { listId: 'ext_oisd_nsfw', listName: 'OISD NSFW (Small)', category: 'Adult content', pattern: 'adult-site.example' },
+    ],
+  },
+  custom: {
+    url: 'https://distraction-feed.example/',
+    host: 'distraction-feed.example',
+    isPreview: true,
+    matches: [
+      { listId: 'custom_demo', listName: 'My Focus List', category: 'Distraction / Focus', pattern: 'distraction-feed.example' },
     ],
   },
   multi: {
@@ -130,6 +146,30 @@ function classifyThreat(matches) {
       lead: 'This site is flagged for running unauthorized cryptominers or abusive background scripts.',
     };
   }
+  if (/adult|nsfw|explicit|porn/.test(cats)) {
+    return {
+      severity: 'info',
+      soundKind: null,
+      label: 'Adult content',
+      heading: 'Adult content blocked',
+      lead: 'This site matched an adult content filter enabled in Cobalt.',
+      docTitle: 'Adult content blocked — Cobalt',
+      proceedLabel: 'Proceed anyway',
+      ackLabel: 'I want to continue to this site anyway',
+    };
+  }
+  if (/content warning|distraction|focus|custom warning|personal/.test(cats)) {
+    return {
+      severity: 'info',
+      soundKind: null,
+      label: 'Custom filter warning',
+      heading: 'Site flagged by your custom filter',
+      lead: 'This page matched a custom filter list you set to display a warning screen before opening.',
+      docTitle: 'Filter warning — Cobalt',
+      proceedLabel: 'Proceed anyway',
+      ackLabel: 'I want to continue to this site anyway',
+    };
+  }
   if (/scam|fake/.test(cats)) {
     return {
       severity: 'amber',
@@ -187,10 +227,17 @@ async function init() {
   const matches = Array.isArray(warning.matches) ? warning.matches : [];
   const meta = classifyThreat(matches);
   document.body.dataset.severity = meta.severity;
+  if (meta.docTitle) document.title = meta.docTitle;
   document.getElementById('severityLabel').textContent = meta.label;
   document.getElementById('warnHeading').textContent = meta.heading;
   document.getElementById('warnLead').textContent = meta.lead;
   document.getElementById('targetUrl').innerHTML = renderHighlightedUrl(warning.url || warning.host || '');
+  const proceedText = meta.proceedLabel || 'Proceed (unsafe)';
+  document.getElementById('btnContinue').textContent = proceedText;
+  if (meta.ackLabel) {
+    const ackSpan = document.querySelector('label[for="ackRisk"] span');
+    if (ackSpan) ackSpan.textContent = meta.ackLabel;
+  }
 
   if (warning.isPreview) {
     document.getElementById('previewSep').hidden = false;
@@ -221,7 +268,7 @@ async function init() {
     `).join('');
   }
 
-  if (settings.warningSoundEnabled === true) {
+  if (settings.warningSoundEnabled === true && meta.soundKind) {
     const played = await playWarningSound(meta.soundKind);
     if (!played) {
       const playOnGesture = () => { playWarningSound(meta.soundKind); };
@@ -266,7 +313,7 @@ async function init() {
     if (!ackRisk.checked) return;
     if (warning.isPreview) {
       btnContinue.textContent = 'Preview confirmed';
-      setTimeout(() => { btnContinue.textContent = 'Proceed to site (unsafe)'; }, 1600);
+      setTimeout(() => { btnContinue.textContent = proceedText; }, 1600);
       return;
     }
     btnContinue.disabled = true;
@@ -287,7 +334,7 @@ async function init() {
       location.replace(safeTarget);
     } else {
       btnContinue.disabled = false;
-      btnContinue.textContent = 'Proceed to site (unsafe)';
+      btnContinue.textContent = proceedText;
     }
   });
 }
