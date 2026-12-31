@@ -452,6 +452,18 @@ function renderAnnoyanceCleanupCard() {
   `;
 }
 
+const UNSTABLE_LIST_REASONS = {
+  other_experimental: 'Aggressive heuristics that may hide legitimate elements or break sites.',
+  annoy_anti_adblock: 'Defuses anti-adblock scripts; can occasionally interfere with site scripts.',
+  ext_adguard_base: 'Overlaps Cobalt Base Filter and EasyList; may cause duplicate cosmetic rules.',
+  ext_easylist: 'Overlaps Cobalt Base Filter and AdGuard Base; may increase breakage risk.',
+  ext_abp_anti_cv: 'Aggressive anti-circumvention rules; may conflict with built-in anti-adblock rules.',
+  ext_hagezi_pro: 'Broad DNS blocklist that heavily overlaps built-in ad and tracker rules.',
+  ext_oisd_big: 'Broad all-in-one list that overlaps built-in ad and tracker rules.',
+  ext_hagezi_tif_domains: 'Duplicate plain-domain copy of HaGeZi Threat Intelligence (Mini).',
+  ext_anudeep_whitelist: 'Overrides block rules with high-priority allows; may let some trackers through.',
+};
+
 function renderStandardGroupDetail(groupId) {
   const group = FILTER_GROUPS.find((g) => g.id === groupId);
   if (!group) return renderFiltersRoot();
@@ -461,88 +473,120 @@ function renderStandardGroupDetail(groupId) {
   const st = countGroupState(groupId);
   const rulesetBaseUrl = 'https://github.com/pvrzz/cobalt/blob/main/rulesets';
 
-  const builtinHtml = items.length
-    ? `
-      <div class="section-heading" style="margin-top:8px;">Built-in rulesets</div>
-      <div class="filter-list-card">
-        ${items.map((f) => {
-          const enabled = settings.enabledFilters.includes(f.id);
-          const hasOverlap = f.id === 'other_experimental';
-          return `
-            <div class="filter-item-row">
-              <div class="filter-item-main">
-                <div class="filter-item-title">
-                  <span>${esc(f.name)}</span>
-                  ${hasOverlap ? '<span class="badge badge-warn">Strict</span>' : (f.defaultEnabled ? '<span class="badge badge-accent">Default</span>' : '')}
-                </div>
-                <div class="filter-item-desc">${esc(f.description)}</div>
-                <div class="filter-item-meta">
-                  <span>v${esc(f.version)}</span>
-                  ${groupId === 'security' ? '<span style="color:var(--c-danger);">Shows warning page</span>' : ''}
-                  <a class="rule-source-link" href="${rulesetBaseUrl}/${encodeURIComponent(f.id)}.json" target="_blank" rel="noopener noreferrer">View rules ${icon('externalLink')}</a>
-                </div>
-              </div>
-              <div class="filter-item-actions">
-                <label class="cobalt-switch">
-                  <input type="checkbox" data-toggle-filter="${esc(f.id)}" ${enabled ? 'checked' : ''} />
-                  <span class="cobalt-switch-track"></span>
-                </label>
-              </div>
+  const stableBuiltins = items.filter((f) => !UNSTABLE_LIST_REASONS[f.id]);
+  const unstableBuiltins = items.filter((f) => UNSTABLE_LIST_REASONS[f.id]);
+  const stablePresets = groupPresets.filter((p) => !UNSTABLE_LIST_REASONS[p.id]);
+  const unstablePresets = groupPresets.filter((p) => UNSTABLE_LIST_REASONS[p.id]);
+
+  const renderBuiltinRow = (f, isUnstable = false) => {
+    const enabled = settings.enabledFilters.includes(f.id);
+    const badge = isUnstable
+      ? '<span class="badge badge-warn">May interfere</span>'
+      : f.defaultEnabled
+        ? '<span class="badge badge-accent">Default</span>'
+        : '';
+    return `
+      <div class="filter-item-row">
+        <div class="filter-item-main">
+          <div class="filter-item-title">
+            <span>${esc(f.name)}</span>
+            ${badge}
+          </div>
+          <div class="filter-item-desc">${esc(f.description)}${isUnstable ? ` <span style="color:var(--c-text-secondary);">${esc(UNSTABLE_LIST_REASONS[f.id])}</span>` : ''}</div>
+          <div class="filter-item-meta">
+            <span>v${esc(f.version)}</span>
+            <span>Built-in</span>
+            ${groupId === 'security' ? '<span style="color:var(--c-danger);">Shows warning page</span>' : ''}
+            <a class="rule-source-link" href="${rulesetBaseUrl}/${encodeURIComponent(f.id)}.json" target="_blank" rel="noopener noreferrer">View rules ${icon('externalLink')}</a>
+          </div>
+        </div>
+        <div class="filter-item-actions">
+          <label class="cobalt-switch">
+            <input type="checkbox" data-toggle-filter="${esc(f.id)}" ${enabled ? 'checked' : ''} />
+            <span class="cobalt-switch-track"></span>
+          </label>
+        </div>
+      </div>
+    `;
+  };
+
+  const renderPresetRow = (p, isUnstable = false) => {
+    const installed = managedMap.get(p.id);
+    const isEnabled = Boolean(installed?.enabled);
+    const chip = isUnstable
+      ? '<span class="badge badge-warn">May interfere</span>'
+      : p.mode === 'whitelist'
+        ? '<span class="badge badge-accent">Whitelist</span>'
+        : p.isPriority
+          ? '<span class="badge badge-accent">Priority</span>'
+          : p.isSecurityFeed
+            ? '<span class="badge badge-danger">Warning page</span>'
+            : '';
+    return `
+      <div class="filter-item-row">
+        <div class="filter-item-main">
+          <div class="filter-item-title">
+            <span>${esc(installed?.name || p.name)}</span>
+            ${chip}
+            ${installed?.error ? '<span class="badge badge-warn">Error</span>' : ''}
+          </div>
+          <div class="filter-item-desc">${esc(p.description)}${isUnstable ? ` <span style="color:var(--c-text-secondary);">${esc(UNSTABLE_LIST_REASONS[p.id])}</span>` : ''}</div>
+          ${p.isIpsum ? `
+            <div class="ipsum-bar">
+              <label for="ipsumLevelSel">Strictness:</label>
+              <select id="ipsumLevelSel" class="field-select">
+                ${[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `<option value="${n}" ${Number(settings.ipsumLevel || 3) === n ? 'selected' : ''}>Level ${n}${n === 3 ? ' (default)' : ''}</option>`).join('')}
+              </select>
             </div>
-          `;
-        }).join('')}
+          ` : ''}
+          <div class="filter-item-meta">
+            <span>${esc(p.format || 'Filter')}</span>
+            ${installed ? `<span>${formatNumber(installed.ruleCount || 0)} rules</span>` : ''}
+            ${installed?.threatCount ? `<span>${formatNumber(installed.threatCount)} warning entries</span>` : ''}
+            ${installed?.lastUpdated ? `<span>Updated ${esc(formatDateTime(installed.lastUpdated))}</span>` : ''}
+            <a class="rule-source-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">View list ${icon('externalLink')}</a>
+          </div>
+        </div>
+        <div class="filter-item-actions">
+          <label class="cobalt-switch">
+            <input type="checkbox" data-toggle-managed="${esc(p.id)}" ${isEnabled ? 'checked' : ''} />
+            <span class="cobalt-switch-track"></span>
+          </label>
+        </div>
+      </div>
+    `;
+  };
+
+  const builtinHtml = stableBuiltins.length
+    ? `
+      <div class="section-heading" style="margin-top:8px;">Built-in lists</div>
+      <div class="filter-list-card">
+        ${stableBuiltins.map((f) => renderBuiltinRow(f, false)).join('')}
       </div>
     `
     : '';
 
-  const remoteSectionHtml = groupPresets.length
+  const remoteSectionHtml = stablePresets.length
     ? `
       <div class="section-heading">External &amp; community lists</div>
       <div class="filter-list-card">
-        ${groupPresets.map((p) => {
-          const installed = managedMap.get(p.id);
-          const isEnabled = Boolean(installed?.enabled);
-          const chip = p.mode === 'whitelist'
-            ? '<span class="badge badge-accent">Whitelist</span>'
-            : p.isPriority
-              ? '<span class="badge badge-accent">Priority</span>'
-              : p.isSecurityFeed
-                ? '<span class="badge badge-danger">Warning page</span>'
-                : '';
-          return `
-            <div class="filter-item-row">
-              <div class="filter-item-main">
-                <div class="filter-item-title">
-                  <span>${esc(installed?.name || p.name)}</span>
-                  ${chip}
-                  ${installed?.error ? '<span class="badge badge-warn">Error</span>' : ''}
-                </div>
-                <div class="filter-item-desc">${esc(p.description)}</div>
-                ${p.isIpsum ? `
-                  <div class="ipsum-bar">
-                    <label for="ipsumLevelSel">Strictness:</label>
-                    <select id="ipsumLevelSel" class="field-select">
-                      ${[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `<option value="${n}" ${Number(settings.ipsumLevel || 3) === n ? 'selected' : ''}>Level ${n}${n === 3 ? ' (default)' : ''}</option>`).join('')}
-                    </select>
-                  </div>
-                ` : ''}
-                <div class="filter-item-meta">
-                  <span>${esc(p.format || 'Filter')}</span>
-                  ${installed ? `<span>${formatNumber(installed.ruleCount || 0)} rules</span>` : ''}
-                  ${installed?.threatCount ? `<span>${formatNumber(installed.threatCount)} warning entries</span>` : ''}
-                  ${installed?.lastUpdated ? `<span>Updated ${esc(formatDateTime(installed.lastUpdated))}</span>` : ''}
-                  <a class="rule-source-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">View list ${icon('externalLink')}</a>
-                </div>
-              </div>
-              <div class="filter-item-actions">
-                <label class="cobalt-switch">
-                  <input type="checkbox" data-toggle-managed="${esc(p.id)}" ${isEnabled ? 'checked' : ''} />
-                  <span class="cobalt-switch-track"></span>
-                </label>
-              </div>
-            </div>
-          `;
-        }).join('')}
+        ${stablePresets.map((p) => renderPresetRow(p, false)).join('')}
+      </div>
+    `
+    : '';
+
+  const unstableRows = [
+    ...unstableBuiltins.map((f) => renderBuiltinRow(f, true)),
+    ...unstablePresets.map((p) => renderPresetRow(p, true)),
+  ];
+  const unstableSectionHtml = unstableRows.length
+    ? `
+      <div class="section-heading">Unstable &amp; may interfere</div>
+      <div style="font-size:12.5px;color:var(--c-text-secondary);margin:-4px 2px 10px;">
+        Lists that overlap Cobalt&rsquo;s built-in rules, use strict heuristics, or can occasionally affect site behavior.
+      </div>
+      <div class="filter-list-card">
+        ${unstableRows.join('')}
       </div>
     `
     : '';
@@ -565,9 +609,11 @@ function renderStandardGroupDetail(groupId) {
     ${groupId === 'security' ? renderLiveLinkChecksCard() : ''}
 
     ${remoteSectionHtml}
+    ${unstableSectionHtml}
   `;
 }
 
+// ── Render: Tracking Protection ─────────────────────────────────
 function renderTracking() {
   const tp = Boolean(settings.trackingProtection);
   const row = (key, title, desc, checked, extraDisabled = false) => `
